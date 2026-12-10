@@ -1,5 +1,5 @@
 ---
-name: Rotazioni 5-1
+name: Rotazioni Volley
 description: The team's 5-1 playbook, printed like the line-ups page of an Italian sports daily.
 colors:
   ink: "#1c2533"
@@ -136,7 +136,7 @@ components:
     size: "32px"
 ---
 
-# Design System: Rotazioni 5-1
+# Design System: Rotazioni Volley
 
 ## Overview
 

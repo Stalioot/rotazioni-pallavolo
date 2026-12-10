@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-10T01:07:56+00:00",
-  "title": "Design System: Rotazioni 5-1",
+  "title": "Design System: Rotazioni Volley",
   "extensions": {
     "colorMeta": {
       "ink": {
@@ -338,7 +338,7 @@
       "kind": "nav",
       "refersTo": "masthead",
       "description": "Navy-black band with title, club line and the L / TU toggles.",
-      "html": "<header class=\"ds-mast\"><h1>Rotazioni 5-1</h1><button class=\"ds-tgl\" aria-pressed=\"true\">L</button><button class=\"ds-tgl\">TU</button></header>",
+      "html": "<header class=\"ds-mast\"><h1>Rotazioni Volley</h1><button class=\"ds-tgl\" aria-pressed=\"true\">L</button><button class=\"ds-tgl\">TU</button></header>",
       "css": ".ds-mast{background:var(--ink,#1c2533);color:#fff;display:flex;align-items:center;gap:10px;padding:6px 12px}.ds-mast h1{margin:0;flex:1;font:800 22px/1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}.ds-mast small{display:block;font:600 12px/1.2 'Barlow',system-ui,sans-serif;text-transform:none;opacity:.85}.ds-tgl{min-width:40px;height:34px;padding:0 8px;border:2px solid #fff9;border-radius:4px;background:none;color:#fff;font:800 16px/1 'Barlow Condensed',sans-serif;cursor:pointer}.ds-tgl[aria-pressed=true]{background:#fff;color:var(--ink,#1c2533);border-color:#fff}.ds-tgl:focus-visible{outline:2px solid var(--red,#a8474a);outline-offset:2px}"
     },
     {
