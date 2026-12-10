@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T01:07:56+00:00",
+  "title": "Design System: Rotazioni 5-1",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Masthead Ink",
+        "canonical": "#1c2533",
+        "tonalRamp": [
+          "#070b12",
+          "#1e242e",
+          "#38404c",
+          "#555e6d",
+          "#737e8e",
+          "#959fae",
+          "#bcc5d2",
+          "#e8effa"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#44506a",
+        "tonalRamp": [
+          "#060b16",
+          "#1d2433",
+          "#364054",
+          "#525d76",
+          "#717d98",
+          "#939fb7",
+          "#bac4da",
+          "#e6efff"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#66728a",
+        "tonalRamp": [
+          "#070b15",
+          "#1d2432",
+          "#374051",
+          "#535e73",
+          "#727d95",
+          "#949fb4",
+          "#bbc4d7",
+          "#e7effe"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dde3ea",
+        "tonalRamp": [
+          "#090b0e",
+          "#212428",
+          "#3c4045",
+          "#595e64",
+          "#797e84",
+          "#9a9fa4",
+          "#c0c4c9",
+          "#ebeff3"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#eef1f5",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232426",
+          "#3e4042",
+          "#5b5e61",
+          "#7b7d81",
+          "#9c9fa2",
+          "#c2c4c7",
+          "#edeff1"
+        ]
+      },
+      "brick": {
+        "role": "primary",
+        "displayName": "Brick",
+        "canonical": "#a8474a",
+        "tonalRamp": [
+          "#210001",
+          "#450b11",
+          "#6c2427",
+          "#953d40",
+          "#bb5c5d",
+          "#d98382",
+          "#f9adab",
+          "#ffdcda"
+        ]
+      },
+      "brick-ink": {
+        "role": "primary",
+        "displayName": "Deep Brick",
+        "canonical": "#8a3a3d",
+        "tonalRamp": [
+          "#1f0002",
+          "#411114",
+          "#66292c",
+          "#8e4345",
+          "#b36263",
+          "#d18787",
+          "#f2b1af",
+          "#ffdfdd"
+        ]
+      },
+      "brick-tint": {
+        "role": "primary",
+        "displayName": "Brick Wash",
+        "canonical": "#f5ebeb",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#272323",
+          "#443e3e",
+          "#635b5b",
+          "#837b7b",
+          "#a49c9c",
+          "#c9c2c2",
+          "#f2eded"
+        ]
+      },
+      "player-women": {
+        "role": "secondary",
+        "displayName": "Women Pink",
+        "canonical": "#cc6489",
+        "tonalRamp": [
+          "#21000a",
+          "#440723",
+          "#6b203e",
+          "#94395c",
+          "#ba587b",
+          "#d87f9c",
+          "#f8aac2",
+          "#ffdaed"
+        ]
+      },
+      "player-men": {
+        "role": "secondary",
+        "displayName": "Men Blue",
+        "canonical": "#3565b5",
+        "tonalRamp": [
+          "#00072a",
+          "#052150",
+          "#193d79",
+          "#305ba4",
+          "#4d7cca",
+          "#749fe5",
+          "#a0c5ff",
+          "#d1f0ff"
+        ]
+      },
+      "player-libero": {
+        "role": "secondary",
+        "displayName": "Libero Yellow",
+        "canonical": "#eab53a",
+        "tonalRamp": [
+          "#1a0500",
+          "#3a1c00",
+          "#5c3700",
+          "#815400",
+          "#a47400",
+          "#c29737",
+          "#e3bf74",
+          "#ffebb0"
+        ]
+      },
+      "court-floor": {
+        "role": "neutral",
+        "displayName": "Court Floor",
+        "canonical": "#e8edf3",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4044",
+          "#5a5e63",
+          "#797e83",
+          "#9b9fa3",
+          "#c1c4c8",
+          "#eceff2"
+        ]
+      },
+      "court-front": {
+        "role": "neutral",
+        "displayName": "Front Zone",
+        "canonical": "#dbe3ec",
+        "tonalRamp": [
+          "#090b0f",
+          "#202429",
+          "#3b4046",
+          "#585e65",
+          "#777e86",
+          "#999fa6",
+          "#bfc5cb",
+          "#eaeff4"
+        ]
+      },
+      "court-opponent": {
+        "role": "neutral",
+        "displayName": "Opponent Half",
+        "canonical": "#f3f6f9",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#232426",
+          "#3e4042",
+          "#5b5e60",
+          "#7b7d80",
+          "#9c9fa1",
+          "#c2c4c6",
+          "#edeff0"
+        ]
+      },
+      "court-line": {
+        "role": "neutral",
+        "displayName": "Court Line",
+        "canonical": "#6d7c93",
+        "tonalRamp": [
+          "#060b14",
+          "#1c2431",
+          "#364051",
+          "#515e73",
+          "#707e94",
+          "#929fb4",
+          "#b9c5d7",
+          "#e6effe"
+        ]
+      },
+      "legal-green": {
+        "role": "tertiary",
+        "displayName": "Legal Green",
+        "canonical": "#178a4a",
+        "tonalRamp": [
+          "#001300",
+          "#00300a",
+          "#004f20",
+          "#007138",
+          "#2f9355",
+          "#62b37b",
+          "#93d7a6",
+          "#c8fed6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Rotation numerals P1 to P6."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Masthead title, page headings, dialog title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Caption headline under the court, subheads, confirm button."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory text and dialog choices."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Caption second line, hints, figure captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section tabs, phase buttons, case row, summaries."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 12px 40px #0005",
+        "purpose": "Role dialog lifted over a #000a backdrop; the only lifted surface."
+      },
+      {
+        "name": "scrub-thumb",
+        "value": "0 1px 3px #0004",
+        "purpose": "Makes the scrub-bar thumb read as draggable."
+      },
+      {
+        "name": "played-phase-mark",
+        "value": "inset 0 -3px #a8474a",
+        "purpose": "Brick bottom bar on played phase buttons (a mark, not elevation)."
+      },
+      {
+        "name": "tu-ring",
+        "value": "0 0 0 2px #a8474a",
+        "purpose": "Brick ring around the TU legend disc."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Arrow fade-in (.5s), disclosure chevron (.2s), scrub-thumb nudge."
+      },
+      {
+        "name": "arrow-fade",
+        "value": "opacity 0 to .7, .5s",
+        "purpose": "Movement arrows appear after players move."
+      },
+      {
+        "name": "thumb-nudge",
+        "value": "translateX(6px), 1.4s x3",
+        "purpose": "One-time hint that the scrub bar can be dragged."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "column",
+        "value": "480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Navy-black band with title, club line and the L / TU toggles.",
+      "html": "<header class=\"ds-mast\"><h1>Rotazioni 5-1</h1><button class=\"ds-tgl\" aria-pressed=\"true\">L</button><button class=\"ds-tgl\">TU</button></header>",
+      "css": ".ds-mast{background:var(--ink,#1c2533);color:#fff;display:flex;align-items:center;gap:10px;padding:6px 12px}.ds-mast h1{margin:0;flex:1;font:800 22px/1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}.ds-mast small{display:block;font:600 12px/1.2 'Barlow',system-ui,sans-serif;text-transform:none;opacity:.85}.ds-tgl{min-width:40px;height:34px;padding:0 8px;border:2px solid #fff9;border-radius:4px;background:none;color:#fff;font:800 16px/1 'Barlow Condensed',sans-serif;cursor:pointer}.ds-tgl[aria-pressed=true]{background:#fff;color:var(--ink,#1c2533);border-color:#fff}.ds-tgl:focus-visible{outline:2px solid var(--red,#a8474a);outline-offset:2px}"
+    },
+    {
+      "name": "Section Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Condensed caps tabs on an ink baseline; active gets a brick underline.",
+      "html": "<nav class=\"ds-modes\"><button class=\"on\">Ricezione</button><button>Difesa e Battuta</button><button>Partita</button><button>Falli</button><button>Regole</button></nav>",
+      "css": ".ds-modes{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink,#1c2533)}.ds-modes button{border:0;background:none;padding:6px 2px 5px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;font-weight:700;font-size:14px;line-height:1;color:var(--mut,#66728a);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}.ds-modes button:hover{color:var(--ink,#1c2533)}.ds-modes button.on{color:var(--ink,#1c2533);border-bottom-color:var(--red,#a8474a)}.ds-modes button:focus-visible{outline:2px solid var(--red,#a8474a);outline-offset:2px}"
+    },
+    {
+      "name": "Rotation Numerals",
+      "kind": "custom",
+      "refersTo": "rotation-numeral",
+      "description": "P1 to P6 as large condensed numerals; current one is a solid ink block.",
+      "html": "<div class=\"ds-rots\"><button>1</button><button class=\"on\">2</button><button>3</button><button>4</button><button>5</button><button>6</button></div>",
+      "css": ".ds-rots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.ds-rots button{border:0;background:none;border-radius:3px;padding:2px 0 3px;font:800 28px/1 'Barlow Condensed',sans-serif;color:var(--mut,#66728a);cursor:pointer}.ds-rots button:hover{color:var(--ink,#1c2533)}.ds-rots button.on{background:var(--ink,#1c2533);color:#fff}.ds-rots button:focus-visible{outline:2px solid var(--red,#a8474a);outline-offset:2px}"
+    },
+    {
+      "name": "Phase Buttons and Play",
+      "kind": "custom",
+      "refersTo": "phase-button",
+      "description": "Segmented phase strip in an ink frame with brick play button.",
+      "html": "<div class=\"ds-steps\"><div class=\"ds-phases\"><button class=\"past\">Battuta</button><button class=\"on\">Ricezione</button><button>Attacco</button></div><button class=\"ds-play\" aria-label=\"Avvia\"><svg viewBox=\"0 0 16 16\"><path d=\"M3 1.5v13L14 8z\"/></svg></button></div>",
+      "css": ".ds-steps{display:flex;gap:6px}.ds-phases{flex:1;display:flex;border:1px solid var(--ink,#1c2533);border-radius:3px;overflow:hidden}.ds-phases button{flex:1;border:0;border-left:1px solid var(--rule,#dde3ea);background:none;padding:9px 1px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;font-weight:700;font-size:14px;line-height:1;color:var(--ink2,#44506a);cursor:pointer}.ds-phases button:first-child{border-left:0}.ds-phases button.past{background:var(--tint,#eef1f5);color:var(--ink,#1c2533);box-shadow:inset 0 -3px var(--red,#a8474a)}.ds-phases button.on{background:var(--ink,#1c2533);color:#fff}.ds-phases button:focus-visible,.ds-play:focus-visible{outline:2px solid var(--red,#a8474a);outline-offset:2px}.ds-play{width:48px;border:0;border-radius:3px;background:var(--red,#a8474a);color:#fff;display:grid;place-items:center;cursor:pointer}.ds-play:hover{background:var(--red-ink,#8a3a3d)}.ds-play svg{width:16px;height:16px;fill:currentColor}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Brick confirm button, full width in the role dialog.",
+      "html": "<button class=\"ds-ok\">Conferma</button> <button class=\"ds-ok\" disabled>Conferma</button>",
+      "css": ".ds-ok{width:100%;border:0;border-radius:3px;padding:13px;background:var(--red,#a8474a);color:#fff;font:800 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;cursor:pointer;margin-bottom:6px}.ds-ok:focus-visible{outline:2px solid var(--red,#a8474a);outline-offset:2px}.ds-ok:disabled{background:var(--rule,#dde3ea);color:var(--mut,#66728a);cursor:default}"
+    },
+    {
+      "name": "Choice Button",
+      "kind": "button",
+      "refersTo": "choice-button",
+      "description": "Role and sex choices in the dialog; selected inverts to ink.",
+      "html": "<div class=\"ds-roles\"><button>Palleggiatore</button><button class=\"sel\">Centrale</button></div>",
+      "css": ".ds-roles{display:grid;gap:6px}.ds-roles button{border:1px solid var(--rule,#dde3ea);background:#fff;border-radius:3px;padding:11px 12px;font:600 16px 'Barlow',system-ui,sans-serif;text-align:left;color:var(--ink,#1c2533);cursor:pointer}.ds-roles button:hover{border-color:var(--ink,#1c2533)}.ds-roles button.sel{border-color:var(--ink,#1c2533);background:var(--ink,#1c2533);color:#fff}.ds-roles button:focus-visible{outline:2px solid var(--red,#a8474a);outline-offset:2px}"
+    },
+    {
+      "name": "New Badge and Rule Callout",
+      "kind": "chip",
+      "refersTo": "badge-new",
+      "description": "NUOVA badge inside the brick-wash callout for new rules.",
+      "html": "<p class=\"ds-new\"><span class=\"ds-badge\">Nuova</span>Testo della regola nuova.</p>",
+      "css": ".ds-new{background:var(--red-tint,#f5ebeb);padding:8px 10px;border-radius:3px;color:var(--ink,#1c2533);font:400 16px/1.45 'Barlow',system-ui,sans-serif}.ds-badge{display:inline-block;background:var(--red,#a8474a);color:#fff;font:800 12px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:3px 5px 2px;border-radius:2px;margin-right:4px;vertical-align:1px}"
+    },
+    {
+      "name": "Player Discs",
+      "kind": "custom",
+      "refersTo": "player-disc",
+      "description": "Legend discs: women pink, men blue, libero yellow, TU ink with brick ring.",
+      "html": "<div class=\"ds-dots\"><span class=\"ds-dot F\">PAL</span><span class=\"ds-dot M\">OP</span><span class=\"ds-dot L\">L</span><span class=\"ds-dot me\">TU</span></div>",
+      "css": ".ds-dots{display:flex;gap:10px}.ds-dot{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font:800 12px 'Barlow Condensed',sans-serif;color:#fff}.ds-dot.F{background:var(--f,#cc6489)}.ds-dot.M{background:var(--m,#3565b5)}.ds-dot.L{background:var(--l,#eab53a);color:var(--ink,#1c2533)}.ds-dot.me{background:var(--ink,#1c2533);box-shadow:0 0 0 2px var(--red,#a8474a)}"
+    },
+    {
+      "name": "Caption",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Court caption: uppercase headline plus one smaller line.",
+      "html": "<div class=\"ds-cap\"><b>Ricezione a tre</b><span>Il libero copre la zona 5.</span></div>",
+      "css": ".ds-cap{color:var(--ink,#1c2533)}.ds-cap b{display:block;font:700 18px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}.ds-cap span{display:block;font:400 13px/1.3 'Barlow',system-ui,sans-serif;color:var(--ink2,#44506a);margin-top:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Monday Line-ups Page",
+    "overview": "**Creative North Star: \"The Monday Line-ups Page\"**\n\nEvery rotation is printed the way an Italian sports daily prints the \"formazioni\": white paper, a navy-black masthead band, condensed uppercase headlines, a flat court diagram with numbered discs, and a single caption under it. The page is read at a glance in a gym, by players up to fifty, often from arm's length; density is high but there is always one obvious thing to read.\n\nThe system is flat, printed and quiet. Ink does the structure (masthead, rules, selected states); one muted brick red marks progress and the user's own place, and nothing else. Colour on the court belongs to the players, not to the interface. The world explicitly refuses the dark app dashboard: no pills, no glowing accents, no gradients, no cards floating on shadows.",
+    "keyCharacteristics": [
+      "White paper, navy-black ink, one brick accent used sparingly.",
+      "Barlow Condensed uppercase for every heading and label; Barlow for running text.",
+      "Underlines and hairline rules instead of boxes; selection is solid ink fill.",
+      "Pale blue-grey court with numbered player discs coloured by sex and role.",
+      "One on-court text form: condensed caps with a white halo.",
+      "Single column, phone first, the court fills the remaining viewport height."
+    ],
+    "rules": [
+      {
+        "name": "The One Brick Rule",
+        "body": "Brick is reserved for the list above. It never fills a surface larger than a button, never colours a heading, and never appears as a glow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Players Own the Colour Rule",
+        "body": "Pink, blue and yellow exist only on player discs and their legend. Interface chrome never borrows them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Caps Rule",
+        "body": "Every heading, label, tab, button caption and numeral is Barlow Condensed uppercase. Barlow is for sentences only.",
+        "section": "typography"
+      },
+      {
+        "name": "The Headline and Standfirst Rule",
+        "body": "A caption is one uppercase headline plus at most one smaller sentence. Never a paragraph under the court.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Abbreviations Rule",
+        "body": "Labels are written in full words; short words beat sentences, but nothing is truncated into codes beyond the volleyball terms the legend defines (PAL, P4, C, OP, L, TU).",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Page Rule",
+        "body": "Nothing on the page floats. If a new surface needs separation, use a 1px ink or hairline rule, or ink fill for selection.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page white with ink structure and brick as the only accent.",
+      "**Do** write every heading, label and on-court word in Barlow Condensed uppercase.",
+      "**Do** mark the active item with an underline or a solid ink block.",
+      "**Do** keep the court filling the remaining viewport height on the rotation screen, with no scrolling above the controls.",
+      "**Do** keep touch targets at least 34px tall and text at least 13px."
+    ],
+    "donts": [
+      "**Don't** build a dark dashboard, rounded pills, glows or gradients on controls.",
+      "**Don't** use pink, blue or yellow outside player discs and their legend.",
+      "**Don't** add shadows to cards or sections; the dialog and scrub thumb are the only lifted elements.",
+      "**Don't** add a second on-court text style or abbreviate labels beyond the legend's role codes.",
+      "**Don't** add a logo or crest; the system currently has none."
+    ]
+  }
+}

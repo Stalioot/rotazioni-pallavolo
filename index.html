@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2533">
+<title>Rotazioni 5-1</title>
+<style>
+  /* Barlow e Barlow Condensed (SIL Open Font License), ospitati qui: funzionano anche senza rete */
+  @font-face{font-family:'Barlow';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Barlow-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  @font-face{font-family:'Barlow';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Barlow-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  @font-face{font-family:'Barlow';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/Barlow-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  @font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  @font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  @font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/BarlowCondensed-800.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+  /* Mondo: la pagina sportiva del lunedi. Carta bianca, inchiostro blu-nero in testata, rosso mattone solo come accento.
+     Una sola voce per i titoli (Barlow Condensed maiuscolo), una per il testo (Barlow). */
+  :root{
+    --paper:#ffffff; --ink:#1c2533; --ink2:#44506a; --mut:#66728a; --rule:#dde3ea; --tint:#eef1f5;
+    --red:#a8474a; --red-ink:#8a3a3d; --red-tint:#f5ebeb;
+    --f:#b9507a; --m:#3565b5; --l:#eab53a; --me:#1c2533;
+    --floor:#e8edf3; --floor2:#dbe3ec; --opp:#f3f6f9; --mast:var(--ink); --line:#6d7c93;
+    --head:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  ::selection{background:var(--red);color:#fff}
+  html{background:var(--paper)}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  main{max-width:480px;margin:0 auto;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
+  [hidden]{display:none!important}
+
+  .screen{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .screen.short{height:auto}
+
+  /* testata */
+  .mast{margin:0 -12px;background:var(--mast);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px}
+  .mast h1{margin:0;flex:1;font:800 22px/1 var(--head);text-transform:uppercase;letter-spacing:.01em}
+  .tgl{display:flex;align-items:center;justify-content:center;min-width:40px;height:34px;padding:0 8px;border:2px solid #fff9;border-radius:4px;background:none;color:#fff;font:800 16px/1 var(--head);cursor:pointer}
+  .tgl input{position:absolute;opacity:0;pointer-events:none}
+  .tgl:has(input:checked),.tgl.set{background:#fff;color:var(--mast);border-color:#fff}
+
+  /* sezioni del giornale */
+  .modes{display:flex;justify-content:space-between;border-bottom:1px solid var(--ink);margin:0 -2px}
+  .modes button{flex:none;border:0;background:none;padding:6px 2px 5px;font:700 14px/1 var(--head);text-transform:uppercase;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+  .modes button.on{color:var(--ink);border-bottom-color:var(--red)}
+
+  .rotTop{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+  /* rotazioni: numeri grandi come i voti in pagella */
+  .rots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+  .rots button{border:0;background:none;border-radius:3px;padding:2px 0 3px;font:800 28px/1 var(--head);color:var(--mut);cursor:pointer}
+  .rots button.on{background:var(--ink);color:#fff}
+
+  .court{position:relative;touch-action:pan-y;flex:1;min-height:0}
+  svg.c{width:100%;display:block}
+  .court svg.c{height:100%}
+  svg text{font-family:var(--head)}
+  .tok circle{stroke:#fff;stroke-width:.9}
+  .tok text{font:800 5.6px var(--head);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .tok.F circle{fill:var(--f)} .tok.M circle{fill:var(--m)} .tok.L circle{fill:var(--l)} .tok.L text{fill:var(--ink)}
+  .tok.Z circle{fill:#7d8899} .tok.O circle{fill:#b8c1ce;stroke:#fff}
+  .tok.me circle{fill:var(--me);stroke:var(--red);stroke-width:1.5}
+  .arr{fill:none;stroke:var(--ink);stroke-width:.6;stroke-dasharray:1.6 1.2}
+  @keyframes fade{to{opacity:.7}}
+  .vin{stroke-width:.6;stroke-dasharray:1 1}
+  .vin.ok{stroke:#178a4a}.vin.ko{stroke:var(--red);stroke-width:1}
+  /* scritte in campo: una sola forma, maiuscolo condensato con alone bianco */
+  .tag.lbl{fill:var(--ink2);font-size:3.8px}
+  .tag{font:800 5px var(--head);fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;letter-spacing:.02em}
+
+  /* didascalia: titolo + occhiello */
+  .cap{min-height:3.1em;display:flex;flex-direction:column;justify-content:center;text-align:left;border-left:0}
+  .cap b{display:block;font:700 18px/1.1 var(--head);text-transform:uppercase}
+  .cap span{display:block;font-size:13px;line-height:1.3;color:var(--ink2);margin-top:2px}
+
+  /* barra del tempo */
+  #bar{width:100%;appearance:none;-webkit-appearance:none;height:28px;background:transparent;margin:0;cursor:pointer}
+  #bar::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--red) var(--p,0%),var(--rule) var(--p,0%))}
+  #bar::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--red) var(--p,0%),var(--rule) var(--p,0%))}
+  #bar::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:22px;margin-top:-9px;border-radius:3px;border:0;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M8 1 3 6l5 5M16 1l5 5-5 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px 9px no-repeat;box-shadow:0 1px 3px #0004}
+  #bar::-moz-range-thumb{width:30px;height:22px;border-radius:3px;border:0;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M8 1 3 6l5 5M16 1l5 5-5 5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px 9px no-repeat}
+  #bar.nudge::-webkit-slider-thumb{animation:nudge 1.4s cubic-bezier(.16,1,.3,1) 3}
+  @keyframes nudge{50%{transform:translateX(6px)}}
+
+  /* casi di difesa: riga di tabellino */
+  .casi{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--rule);padding-top:4px;mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .casi.end{mask-image:none;-webkit-mask-image:none}
+  .casi::-webkit-scrollbar{display:none}
+  .casi button{flex:none;border:0;background:none;padding:4px 0;font:700 13px/1 var(--head);text-transform:uppercase;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}
+  .casi button.on{color:var(--ink);border-bottom-color:var(--red)}
+
+  /* fasi + play */
+  .steps{display:flex;align-items:stretch;gap:6px}
+  .phases{flex:1;display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+  .phases button{flex:1;border:0;border-left:1px solid var(--rule);background:none;padding:9px 1px;font:700 14px/1 var(--head);text-transform:uppercase;color:var(--ink2);cursor:pointer}
+  .phases button:first-child{border-left:0}
+  .phases button.past{background:var(--tint);color:var(--ink);box-shadow:inset 0 -3px var(--red)}
+  .phases button.on{background:var(--ink);color:#fff;box-shadow:none}
+  .phases.five button{font-size:13px}
+  .play{flex:none;width:48px;border:0;border-radius:3px;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .play svg{width:16px;height:16px;fill:currentColor}
+  .play .i-stop{display:none} .play.run .i-stop{display:block} .play.run .i-play{display:none}
+
+  /* sotto il campo: l'articolo */
+  #rotMore{padding-top:14px}
+  .note{font-size:15px;color:var(--ink2);margin:0}
+  .note b{font:800 17px/1 var(--head);color:var(--ink);text-transform:uppercase;margin-right:2px}
+  .hint{color:var(--mut);font-size:13px;margin:8px 0 0}
+  .sw{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:15px;cursor:pointer;user-select:none}
+  .sw input{appearance:none;width:22px;height:22px;border-radius:2px;border:2px solid var(--ink);background:#fff;margin:0;cursor:pointer}
+  .sw input:checked{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  details{border-top:1px solid var(--ink);margin-top:20px;padding-top:8px}
+  details.spieg{margin-top:0;border-top:0;padding-top:0} details.spieg .note{margin-top:6px}
+  summary{list-style:none;display:flex;align-items:center;gap:6px} summary::-webkit-details-marker{display:none}
+  summary::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+  details[open]>summary::before{transform:rotate(45deg)}
+  summary{font:700 16px var(--head);text-transform:uppercase;cursor:pointer}
+  .leg{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:10px;align-items:center;font-size:15px}
+  .dot{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;font:800 12px var(--head);color:#fff;background:#8a8a8a}
+  .dot.F{background:var(--f)}.dot.M{background:var(--m)}.dot.L{background:var(--l);color:var(--ink)}.dot.me{background:var(--me);box-shadow:0 0 0 2px var(--red)}
+
+  /* pagine Falli e Regole */
+  .falli h2{font:800 26px/1.05 var(--head);text-transform:uppercase;margin:20px 0 8px}
+  .falli h3{font:700 19px/1.1 var(--head);text-transform:uppercase;margin:20px 0 6px;padding-top:8px;border-top:1px solid var(--ink)}
+  .falli p{margin:6px 0 10px;color:var(--ink2)}
+  .falli .ex{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .falli figure{margin:0}
+  .falli figcaption{font-size:13px;padding:4px 0 0;color:var(--ink2)}
+  .falli figcaption b{color:var(--ink)} .ok{color:#178a4a;font-weight:700}.ko{color:var(--red);font-weight:700}
+  .falli ul{margin:4px 0 8px;padding-left:18px;color:var(--ink2)} .falli li{margin:6px 0}
+  .badge{display:inline-block;background:var(--red);color:#fff;font:800 12px/1 var(--head);text-transform:uppercase;padding:3px 5px 2px;border-radius:2px;margin-right:4px;vertical-align:1px}
+  .newRule{background:var(--red-tint);padding:8px 10px;border-radius:3px;color:var(--ink)}
+  .falli li.newRule{list-style:none;margin-left:-18px}
+  .src{font-size:13px;color:var(--mut)} .falli a{color:var(--red-ink);text-underline-offset:2px}
+
+  /* il tuo ruolo */
+  dialog{border:0;border-radius:4px;background:var(--paper);color:var(--ink);padding:0;width:min(92vw,380px);box-shadow:0 12px 40px #0005}
+  dialog::backdrop{background:#000a}
+  .dlgHead{background:var(--mast);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px}
+  .dlgHead img{height:36px}
+  dialog h2:focus{outline:0}
+  dialog h2{margin:0;font:800 24px/1 var(--head);text-transform:uppercase}
+  .dlgBody{padding:14px 16px 16px}
+  .roles{display:grid;gap:6px}
+  .roles button,.sex button{border:1px solid var(--rule);background:var(--paper);border-radius:3px;padding:11px 12px;font:600 16px var(--body);text-align:left;cursor:pointer}
+  .sex{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+  .sex button{display:flex;align-items:center;gap:8px;justify-content:center}
+  .sex button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--m)}
+  .sex button[data-g=F]::before{background:var(--f)}
+  .cat{margin:0 0 12px}
+  .cat button::before{display:none}
+  dialog button.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+  .okBtn{width:100%;border:0;border-radius:3px;padding:13px;background:var(--red);color:#fff;font:800 18px var(--head);text-transform:uppercase;cursor:pointer}
+  .okBtn:disabled{background:var(--rule);color:var(--mut);cursor:default}
+  .gen{width:100%;margin-top:6px;border:0;background:none;color:var(--ink2);font:600 15px var(--body);padding:9px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .gen:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<main>
+  <div class="screen" id="screen">
+    <header class="mast">
+      <h1>Rotazioni 5-1</h1>
+      <label class="tgl" title="Con o senza libero"><input type="checkbox" id="lib" aria-label="Con libero"><span>L</span></label>
+      <button class="tgl" id="meBtn" title="Il tuo ruolo">TU</button>
+    </header>
+    <nav class="modes" id="modes">
+      <button data-m="ric" class="on">Ricezione</button>
+      <button data-m="def">Difesa e Battuta</button>
+      <button data-m="partita">Partita</button>
+      <button data-m="falli">Falli</button>
+      <button data-m="regole">Regole</button>
+    </nav>
+    <div class="rotTop" id="rotTop">
+      <div class="rots" id="rots"></div>
+      <div class="court" id="court"><svg class="c" id="svg" viewBox="-6 -9 102 113"></svg></div>
+      <div class="cap" id="cap"></div>
+      <input type="range" id="bar" min="0" max="1000" step="10" value="0" aria-label="Trascina per andare avanti o indietro nell'animazione">
+      <div class="casi" id="casi" hidden></div>
+      <div class="steps"><div class="phases" id="steps"></div>
+        <button class="play" id="play" aria-label="Avvia o ferma"><svg class="i-play" viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><svg class="i-stop" viewBox="0 0 16 16"><path d="M3 3h10v10H3z"/></svg></button></div>
+    </div>
+  </div>
+
+  <dialog id="meDlg">
+    <div class="dlgHead"><h2 tabindex="-1" autofocus>Il tuo ruolo</h2></div>
+    <div class="dlgBody">
+      <div class="sex cat" id="meCat"><button data-c="U">Under</button><button data-c="O">Over</button></div>
+      <div class="roles" id="meRoles">
+        <button data-r="PAL">Palleggiatore</button>
+        <button data-r="C">Centrale</button>
+        <button data-r="P4">Mano / posto 4</button>
+        <button data-r="OP">Opposto</button>
+        <button data-r="L">Libero</button>
+      </div>
+      <div class="sex" id="meSex"><button data-g="M">Uomo</button><button data-g="F">Donna</button></div>
+      <button class="okBtn" id="meOk" disabled>Conferma</button>
+      <button class="gen" id="meGen">Vista generale, senza ruolo</button>
+    </div>
+  </dialog>
+
+  <section id="rotMore">
+    <details open class="spieg"><summary>Spiegazione</summary><p class="note" id="note"></p></details>
+    <p class="hint">Scorri il campo col dito per cambiare rotazione. <b>L</b> in alto attiva il libero.</p>
+    <label class="sw"><input type="checkbox" id="vinc"><span>Mostra sovrapposizioni</span></label>
+    <details>
+      <summary>Leggenda</summary>
+      <div class="leg">
+        <span class="dot">PAL</span><span>Palleggiatrice</span>
+        <span class="dot">P4</span><span>Schiacciatore/rice di mano (posto 4)</span>
+        <span class="dot">C</span><span>Centrale</span>
+        <span class="dot">OP</span><span>Opposto</span>
+        <span class="dot L">L</span><span>Libero (prende il posto del centrale in seconda linea)</span>
+        <span class="dot me">TU</span><span>Tu (scegli il ruolo dal tasto TU)</span>
+        <span class="dot F">F</span><span>Donna</span>
+        <span class="dot M">M</span><span>Uomo</span>
+      </div>
+      <p class="hint">Senza libero il centrale di seconda linea resta in campo e riceve/difende al posto del libero.</p>
+    </details>
+  </section>
+
+  <section id="falliView" class="falli" hidden></section>
+  <section id="regoleView" class="falli regole" hidden></section>
+</main>
+
+<script>
+// ===== DATI: modifica qui =====
+// Giocatori: ruolo e genere (F rosa, M blu)
+const PL = {PAL:['PAL','F'], P4a:['P4','M'], C1:['C','F'], OP:['OP','M'], P4b:['P4','F'], C2:['C','M']};
+// P1: chi sta in zona 1..6
+const BASE = ['PAL','P4a','C1','OP','P4b','C2'];
+// Campo 90x90, rete in alto (y=0), zona 4 a sinistra
+const ZONE = {1:[75,72],2:[75,15],3:[45,15],4:[15,15],5:[15,72],6:[45,72]};
+// Posizioni in ricezione per zona, per ogni rotazione (P = zona della palleggiatrice)
+const RIC = {
+  1:{1:[86,72],2:[72,58],3:[45,10],4:[12,12],5:[18,62],6:[45,64]},
+  2:{1:[72,64],2:[85,8], 3:[20,56],4:[8,8],  5:[12,82],6:[45,64]},
+  3:{1:[72,64],2:[82,10],3:[55,8], 4:[16,56],5:[40,66],6:[60,78]},
+  4:{1:[86,72],2:[72,58],3:[30,10],4:[10,8], 5:[18,60],6:[45,64]},
+  5:{1:[72,64],2:[85,12],3:[18,56],4:[6,6],  5:[12,20],6:[45,62]},
+  6:{1:[72,64],2:[82,10],3:[55,10],4:[16,56],5:[42,64],6:[60,24]},
+};
+// Attacco e difesa: posizione per ruolo, prima linea (front) / seconda linea (back)
+const ATT = {front:{P4:[8,32],C:[50,22],OP:[86,32],PAL:[60,5]}, back:{PAL:[60,5],OP:[84,52],P4:[45,55],C:[18,72],L:[18,72]}};
+// Eccezioni in attacco per rotazione: zona -> [x,y] (P1: P4 attacca in 2, OP in 4, senza scambio)
+const ATT_Z = {1:{2:[86,32],4:[8,32]}};
+// Difesa (6 arretrato): seconda linea per ruolo
+const DEF = {PAL:[78,72],OP:[78,72],P4:[45,82],C:[14,72],L:[14,72]};
+// Muro: centrale uomo mura da solo (e si sposta sull'attacco avversario);
+// centrale donna mura al centro e gli uomini di prima linea murano il loro lato (P4 in 4, OP in 2)
+const MURO = {centro:[45,4], sx:[14,4], dx:[78,4], suAttacco:[72,4]};
+// Prima linea che non mura: si stacca da rete
+const STACCO = {P4:[12,30], OP:[82,30], PAL:[80,28], C:[45,26]};
+// Difesa sul muro (attacco dal loro posto 4 = nostra zona 2; dal loro posto 2 e lo specchio):
+// si mura la diagonale. Seconda linea: lungolinea, 6 in diagonale lunga, chi resta diagonale corta.
+// Prima linea che non salta: il piu vicino al muro pallonetti vicini, il piu lontano pallonetti lontani/diagonali strette.
+// line a 6 m dalla rete (meta della seconda linea); pline = dove si prende il pallonetto lungolinea:
+// i pallonetti li prende la prima linea che non salta (qui chi e piu vicino al muro)
+const DIF = {pline:[76,26], line:[84,60], long:[26,80], short:[8,46], near:[60,24], far:[14,26]};
+// Spicchio coperto dal muro (ombra), stesso attacco
+const OMBRA = [[66,10],[82,13],[85,38],[76,80],[38,70]];
+// Attacco dal centro (e casuale): i due di prima linea a meta strada verso il centrale per le piccole,
+// 5 e 1 sulle diagonali, il 6 sceglie un lato guardando il muro (qui: destra)
+const DIF_C = {line:[16,62], long:[60,82], short:[74,62], sx:[27,18], dx:[63,18]};
+const OMBRA_C = [[38,10],[52,10],[58,40],[56,80],[34,80],[32,40]];
+// Alzata avversaria per ogni caso: [x attaccante, x muro] per l'attacco dal loro posto 4 (dal posto 2 e lo specchio).
+// Alzata vicino all'asta -> lungolinea; alzata piu dentro/staccata -> diagonali.
+const ALZ = {line:[84,78], pline:[82,76], long:[74,70], short:[69,65], near:[79,75], far:[75,71]};
+// Attacco dal centro: spostamento dell'alzata rispetto al centro
+const ALZ_C = {line:-4, pline:0, long:0, short:4, near:0, far:0};
+// Casi selezionabili nelle fasi di muro
+const CASI = [['line','Lungolinea'],['pline','Pallonetto lungolinea'],['long','Diag. lunga'],['short','Diag. corta'],['near','Pallonetto vicino'],['far','Pallonetto lontano']];
+const NOTE = {
+  1:'<b>P1</b> · PAL in 1, entra a palleggiare da dietro. Ricevono i due P4 e C/L. Sul primo attacco P4 e OP restano nella zona di partenza: OP in 4, P4 in 2, C in 3, pipe del P4 da 6. Quando la palla passa agli avversari si invertono (P4 in 4, OP in 2).',
+  6:'<b>P6</b> · PAL in 6 nascosta dietro l\'OP, poi sale. Ricevono P4 in 4, C/L in 5, P4 in 1. C e OP si scambiano a rete: C in 3, OP in 2.',
+  5:'<b>P5</b> · PAL in 5 nascosta dietro il C in 4, attraversa il campo lungo la rete. Ricevono P4 in 3, P4 in 6, C/L in 1. C passa in 3, P4 in 4.',
+  4:'<b>P4</b> · PAL in prima linea (zona 4), si sposta lungo la rete verso 2-3. Solo 2 attaccanti avanti (C e P4): OP attacca da seconda linea in 1, pipe del P4.',
+  3:'<b>P3</b> · PAL in 3 già a rete. OP nascosto in 6, poi va in 1 per attaccare da dietro. Ricevono P4 in 4, C/L in 5, P4 in 1.',
+  2:'<b>P2</b> · PAL in 2 a rete. OP in 5 in fondo al campo, dietro la ricezione, poi in 1 per attaccare da dietro. Ricevono P4 in 3, P4 in 6, C/L in 1.',
+};
+// Coppie vincolate: [sinistra, destra] e [avanti, dietro]
+const LR = [[4,3],[3,2],[5,6],[6,1]], FB = [[4,5],[3,6],[2,1]];
+// ===== fine dati =====
+
+const STEPS = {ric:['Formazione','Ricezione','Attacco'], def:['Battuta','Difesa','Muro in 2','Muro in 3','Muro in 4']};
+// Partita: scenari che mescolano i casi di Ricezione e di Difesa e Battuta.
+// seq: r = battono loro e riceviamo (2 fasi), s = battiamo noi, a/A = nostro attacco (A = murato, si ricostruisce),
+// d:x:caso = loro attacco nella corsia x (72 loro posto 4, 45 centro, 18 loro posto 2) con l'esito del caso, c = contrattacco
+const SCEN = [
+  {n:'Cambio palla', seq:['r','a'], steps:['Battuta','Ricez.','Attacco'], d:'Battono loro, riceviamo e chiudiamo con il primo attacco.'},
+  {n:'Battuta e diagonale', seq:['s','d:72:long','c'], steps:['Battuta','Difesa','Contrat.'], d:'Battiamo noi, attaccano da posto 4: si mura la diagonale e il 6 difende la diagonale lunga. Poi contrattacco.'},
+  {n:'Pallonetto dal centro', seq:['s','d:45:near','c'], steps:['Battuta','Difesa','Contrat.'], d:'Battiamo noi, attacca il loro centrale e fa la piccola: la prende la prima linea a metà strada.'},
+  {n:'Lungolinea da posto 2', seq:['s','d:18:line','c'], steps:['Battuta','Difesa','Contrat.'], d:'Battiamo noi, attaccano da posto 2 lungolinea: la prende chi difende il lungolinea a 6 metri.'},
+  {n:'Murati e ribattuta', seq:['r','A','d:72:pline'], steps:['Battuta','Ricez.','Attacco','Difesa'], d:'Riceviamo, il nostro attacco viene murato: chi è in copertura prende la ribattuta, si ricostruisce. Poi pallonetto lungolinea avversario.'},
+  {n:'Scambio lungo', seq:['r','a','d:72:short','c','d:45:long'], steps:['Ricez.','Attacco','Difesa','Contrat.','Difesa 2'], d:'Azione lunga: ricezione, attacco, diagonale corta difesa, contrattacco, poi attacco dal centro in fondo al campo.'},
+];
+const ORDER = [1,6,5,4,3,2]; // ordine in cui si gira
+const S = {rot:1, mode:'ric', lib:false, vinc:false, caso:'line', scen:0};
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t,a={},p) => {const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); p&&p.appendChild(e); return e;};
+
+// zona -> giocatore per la rotazione con PAL in zona p
+function lineup(p){ const r=(7-p)%6, o={}; for(let z=1;z<=6;z++) o[z]=BASE[(z-1+r)%6]; return o; }
+const back = z => z===1||z===5||z===6;
+function legal(pos){ // pos: zona -> [x,y]
+  return LR.every(([a,b])=>pos[a][0]<pos[b][0]) && FB.every(([a,b])=>pos[a][1]<pos[b][1]);
+}
+const zName = x => x<30?4:x>60?2:3;
+const hitPt = ([x]) => [x<45?x+6:x-6, 7]; // dove l'attaccante colpisce, vicino a rete
+
+// ===== sceneggiatura: lista di fotogrammi {step, dur (movimento ms), hold (pausa ms), cap, snap, ball} =====
+// Avversari (grigi, senza ruoli): o1..o6 = loro zone, viste da noi (la loro zona 4 e alla nostra destra)
+const OB = {o1:[18,-38], o2:[18,-12], o3:[45,-12], o4:[72,-12], o5:[72,-38], o6:[45,-44]};
+const ALZ_AVV = [32,-6]; // dove alza la palleggiatrice avversaria
+function build(p, mode){
+  const lu=lineup(p), F=[];
+  let snap={}, ball=null;
+  // Under: squadra solo femminile, a muro va chi e in prima linea sul suo lato; Over (misto): murano gli uomini
+  const G=z=>S.under?'F':PL[lu[z]][1], wall=z=>S.under||PL[lu[z]][1]==='M';
+  const info=(z,serving)=>{ const role=PL[lu[z]][0], g=G(z), L=S.lib&&role==='C'&&back(z)&&!serving; return {lab:L?'L':role, g:L?'L':g}; };
+  const name=z=>info(z).lab;
+  const find=(zs,role)=>zs.find(z=>PL[lu[z]][0]===role);
+  const idOf=k=>Array.isArray(k)||String(k)[0]==='o'?k:lu[k];
+  const frame=(step,dur,hold,cap,pos,b,o={})=>{
+    snap=JSON.parse(JSON.stringify(snap));
+    for(const k in pos){
+      if(k[0]==='o') snap[k]={x:pos[k][0],y:pos[k][1],lab:'',g:'O'};
+      else snap[lu[k]]={...snap[lu[k]], x:pos[k][0], y:pos[k][1], zone:+k};
+    }
+    if(o.labs) for(let z=1;z<=6;z++) Object.assign(snap[lu[z]], info(z, o.serving&&z===1));
+    if(b!==undefined) ball=b;
+    F.push({step,dur,hold,cap,snap,ball,vinc:!!o.vinc,serving:!!o.serving,shadow:o.shadow||null,tags:(o.tags||[]).map(([k,tx])=>[idOf(k),tx])});
+  };
+  const all=f=>{ const o={}; for(let z=1;z<=6;z++) o[z]=f(z,info(z).lab,back(z)?'back':'front'); return o; };
+  const opp=(ch={})=>({...OB,...ch});
+  const oppFront=x=>['o2','o3','o4'].sort((a,b)=>Math.abs(OB[a][0]-x)-Math.abs(OB[b][0]-x))[0];
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const recvZ=find([1,5,6],'C'), cZ=find([2,3,4],'C'), cG=G(cZ);
+  const p4F=find([2,3,4],'P4'), p4B=find([1,5,6],'P4'), pal=find([1,2,3,4,5,6],'PAL');
+  const males=[2,3,4].filter(z=>z!==cZ && wall(z));
+  const defFront=(z,l)=> l==='C' ? MURO.centro
+    : cG==='F' && wall(z) ? (l==='P4'?MURO.sx:MURO.dx) : STACCO[l];
+  // la centrale donna mura al centro e anche sul lato dove non c'e un uomo a murare
+  const opM=males.find(z=>['OP','PAL'].includes(name(z))), p4M=males.find(z=>name(z)==='P4');
+  const muroCap = cG==='M'
+    ? 'Mura solo il centrale, gli altri si staccano'
+    : 'A rete: C'+males.map(z=>`, ${name(z)} lato ${name(z)==='P4'?4:2}`).join('')+
+      (!opM?' (C copre anche la 2)':'')+(!p4M?' (C copre anche la 4)':'');
+  const rightBlk = (cG==='F' && opM) || cZ; // chi mura l'attacco dal loro posto 4 (nostra zona 2)
+  const SOTTO = [[45,15],'SOTTO RETE'];
+  const base = ()=>all((z,l,r)=> r==='back'?DEF[l]:defFront(z,l));
+
+  // piano di difesa per un attacco nella corsia x (72 destra, 45 centro, 18 sinistra) con il saltatore b
+  const plan=(x,b,k='line')=>{
+    const mir=x<40, ctr=x===45, M=([a,y])=>[mir?90-a:a,y];
+    const spots=ctr?DIF_C:Object.fromEntries(Object.entries(DIF).map(([k,v])=>[k,M(v)]));
+    const bs=base(), backZ=[1,5,6].sort((a,c)=>bs[a][0]-bs[c][0]); // sinistra, centro, destra
+    const who={long:backZ[1]};
+    if(ctr){ who.line=backZ[0]; who.short=backZ[2]; }
+    else { who.line=mir?backZ[0]:backZ[2]; who.short=mir?backZ[2]:backZ[0]; }
+    const fr=[2,3,4].filter(z=>z!==b).sort((a,c)=>Math.abs(bs[a][0]-x)-Math.abs(bs[c][0]-x));
+    who.near=fr[0]; who.far=fr[1]; who.pline=fr[0];
+    // muro un po' verso l'asta, dentro all'attaccante
+    const [a0,b0]=ALZ[k], cd=ALZ_C[k]; // l'alzata decide dove colpisce l'attaccante e dove va il muro
+    const ax=ctr?45+cd:M([a0,0])[0];
+    const moves={[b]:[ctr?45+cd:M([b0,0])[0],4]}; for(const k in who) if(k!=='pline') moves[who[k]]=spots[k];
+    if(ctr) for(const z of fr) moves[z]=bs[z][0]<45?spots.sx:spots.dx; // piccole: ognuno dal suo lato
+    const tip=ctr?moves[who.near]:spots.pline; // dove arriva il pallonetto lungolinea
+    const shadow=ctr?OMBRA_C.map(([px,py])=>[px+cd,py]):OMBRA.map(([px,py])=>M([px+b0-81,py]));
+    return {moves,who,shadow,tip,ax};
+  };
+  // scritte sui difensori mentre si sistemano sul muro
+  const compiti=(pl,ctr)=>Object.entries(ctr
+      ? {line:'DIAGONALE',short:'DIAGONALE',long:'FONDO',near:'PICCOLE',far:'PICCOLE'}
+      : {line:'LUNGOLINEA',long:'DIAGONALE LUNGA',short:'DIAGONALE CORTA',near:'PALLONETTO',far:'PALLONETTO LONTANO'})
+    .map(([k,t])=>[pl.who[k],t]);
+  const lbl={muro:'MURO',pline:'PALLONETTO',line:'LUNGOLINEA',long:'DIAGONALE LUNGA',short:'DIAGONALE CORTA',near:'PALLONETTO',far:'PALLONETTO'};
+  const esito=(k,pl,x)=> k==='muro' ? `Muro punto in zona ${zName(x)}!`
+    : x===45 ? {pline:'Pallonetto (piccola)',line:'Diagonale verso la zona 5',short:'Diagonale verso la zona 1',long:'Palla in fondo (il 6 ha scelto il lato guardando il muro)',near:'Pallonetto (piccola)',far:'Pallonetto (piccola)'}[k]+`: difende ${name(pl.who[k])}`
+    : {pline:'Pallonetto lungolinea (lo prende la prima linea vicina al muro)',line:'Lungolinea',long:'Diagonale lunga',short:'Diagonale corta',near:'Pallonetto vicino',far:'Pallonetto lontano / diagonale stretta'}[k]+`: difende ${name(pl.who[k])}`;
+  const LANE={72:[cG==='F'&&opM,'loro posto 4','o4'],45:[null,'centro','o3'],18:[cG==='F'&&p4M,'loro posto 2','o2']};
+  const muroWho=(x,man)=> man ? `salta ${name(man)}` : x===45 ? `${cG==='M'?'il nostro centrale':'la nostra centrale'} salta sul loro centrale` : cG==='M' ? 'muro a 1 del centrale' : 'salta la centrale';
+  const defense=(st,x,k,first=true)=>{
+    const [man,da,oa]=LANE[x], b=man||cZ, pl=plan(x,b,k);
+    if(first) frame(st,1500,600,`Difesa: ognuno nella sua zona. ${muroCap}`, {...base(),...opp({o1:ALZ_AVV})}, ALZ_AVV, {labs:true, tags:[SOTTO]});
+    else frame(st,900,200,`Alzata avversaria verso il ${da}`, {...base(),...opp({o1:ALZ_AVV})}, ALZ_AVV, {tags:[SOTTO]});
+    frame(st,1000,500,`Attaccano dal ${da}: ${muroWho(x,man)}. ${x===45?'Prima linea a metà strada per le piccole':'Si mura la diagonale'}`,
+      {...pl.moves,[oa]:[pl.ax,-5]}, [pl.ax,-6], {tags:[[b,'MURO'],...compiti(pl,x===45)], shadow:pl.shadow});
+    const dest = k==='pline' ? pl.tip : pl.moves[pl.who[k]];
+    frame(st,800,1300,esito(k,pl,x), {[oa]:OB[oa],o1:OB.o1, ...(k==='pline'?{[pl.who.pline]:pl.tip}:{})}, dest,
+      {tags:[[pl.who[k],lbl[k]]], shadow:pl.shadow});
+  };
+  // copertura: chi non attacca si mette intorno all'attaccante per prendere la ribattuta
+  const cover=(pos,h,hp)=>{
+    const L=hp[0]<45, spots=[[6,30],[24,27],[20,50],[46,48]].map(([x,y])=>[L?x:90-x,y]);
+    const free=[1,2,3,4,5,6].filter(z=>z!==h&&z!==cZ), out={};
+    for(const sp of spots){ free.sort((a,b)=>dist(pos[a],sp)-dist(pos[b],sp)); out[free.shift()]=sp; }
+    return out;
+  };
+  const attack=(st,pos,h,capSet,capHit,blocked)=>{
+    frame(st,1600,200,capSet,{...pos,...opp()},[60,5],{tags:[[pal,'ALZATA']]});
+    const hp=hitPt(pos[h]), ob=oppFront(hp[0]), cv=cover(pos,h,hp), L=hp[0]<45;
+    frame(st,1100,0,capHit(zName(pos[h][0]))+', gli altri in copertura', {[h]:hp,[cZ]:[48,9],...cv,[ob]:[hp[0],-4]}, hp,
+      {tags:[[h,'ATTACCO'],[[L?24:66,39],'COPERTURA']]});
+    if(!blocked){
+      frame(st,700,1000,'Palla a terra di là: punto!',{[h]:[hp[0],14],[ob]:OB[ob]},[hp[0]<45?62:28,-26]);
+    } else {
+      const cz=Object.keys(cv).map(Number).filter(z=>z!==pal).sort((a,b)=>dist(cv[a],hp)-dist(cv[b],hp))[0];
+      frame(st,700,900,`Muro avversario! La ribattuta la prende ${name(cz)} in copertura`,{[h]:[hp[0],14]},cv[cz],{tags:[[ob,'MURO'],[cz,'RIBATTUTA']]});
+      frame(st,1300,1000,'Si ricostruisce: palla alla PAL e si riattacca',{[ob]:OB[ob],[pal]:[60,5]},[60,5],{tags:[[pal,'ALZATA']]});
+    }
+  };
+  const rec=all(z=>RIC[p][z]);
+  const att=all((z,l,r)=>(ATT_Z[p]&&ATT_Z[p][z]) || ATT[r][l]);
+  const att2=all((z,l,r)=>ATT[r][l]);
+  const leftHitter=pos=>[2,3,4].filter(z=>['P4','OP'].includes(name(z))).sort((a,b)=>pos[a][0]-pos[b][0])[0];
+
+  if(mode==='ric'){
+    frame(0,0,900,`Formazione P${p}: dove siamo quando battono gli avversari`, all(z=>ZONE[z]), null, {labs:true,vinc:true});
+    frame(1,1800,1200,`Ricezione: ricevono P4, P4 e ${name(recvZ)}, gli altri si nascondono`, rec, null, {vinc:true});
+    frame(2,1800,1000,'Attacco: la PAL va a palleggiare, gli attaccanti alla rincorsa', att, null);
+  } else if(mode==='def'){
+    frame(0,0,900,`Battiamo noi: batte ${info(1,true).lab}. Regola nuova 2025-28: chi batte non ha falli di posizione, ci si può già mettere in difesa`, {...all(z=>ZONE[z]),1:[75,99],...opp()}, [75,95], {labs:true,serving:true,tags:[[1,'BATTUTA']]});
+    frame(0,1400,400,'La palla passa di là: ricevono gli avversari', {}, OB.o6);
+    frame(1,1800,900,`Difesa: ognuno nella sua zona naturale. ${muroCap}`, {...base(),...opp({o1:ALZ_AVV})}, ALZ_AVV, {labs:true, tags:[SOTTO]});
+    // muro sui tre attacchi avversari: salta a muro solo chi va sulla palla
+    [[2,72,cG==='F'&&opM,'loro posto 4','o4'],[3,45,null,'centro','o3'],[4,18,cG==='F'&&p4M,'loro posto 2','o2']].forEach(([zn,x,man,da,oa],i)=>{
+      const b = man || cZ, who = man ? `salta ${name(man)}${S.under?'':' (uomo del lato)'}` : x===45 ? `${cG==='M'?'il nostro centrale':'la nostra centrale'} salta sul loro centrale` : cG==='M' ? 'muro a 1 del centrale uomo' : 'salta la centrale';
+      const k=S.caso, pl=plan(x,b,k), ax=pl.ax; // ax: dove colpisce l'attaccante avversario (dipende dall'alzata)
+      if(i) frame(2+i,700,0,`Alzata avversaria verso il ${da}`, {...base(),...opp({o1:ALZ_AVV})}, ALZ_AVV, {tags:[SOTTO]});
+      frame(2+i,1000,300,`Attacco avversario dal ${da}: ${who}. ${x===45?'Muro centrale: i due di prima linea a metà strada per le piccole, 1 e 5 sulle diagonali, il 6 sceglie un lato':'Si mura la diagonale, la difesa si sposta'}`,
+        {...pl.moves,[oa]:[ax,-5]}, [ax,-6], {tags:[[b,'MURO'],...compiti(pl,x===45)], shadow:pl.shadow});
+      const dest = k==='pline' ? pl.tip : pl.moves[pl.who[k]];
+      frame(2+i,700,1300,esito(k,pl,x), {[oa]:OB[oa], ...(k==='pline'?{[pl.who.pline]:pl.tip}:{})}, dest,
+        {tags:[k==='muro'?[b,'MURO']:[pl.who[k],lbl[k]]], shadow:pl.shadow});
+    });
+  } else {
+    const sc=SCEN[S.scen]; let st=0, firstDef=true, nAtt=0;
+    const hitters=[leftHitter(att), p4F, [2,3,4].find(z=>name(z)==='OP')||cZ, cZ].filter(Boolean);
+    const lastShort = sc.steps[0]==='Ricez.'; // con 5 fasi battuta e ricezione stanno in una sola fase
+    for(const seg of sc.seq){
+      if(seg==='r'){
+        const r=RIC[p][recvZ], sv=[18,-47];
+        frame(st,0,900,'Battono loro: siamo in formazione', {...all(z=>ZONE[z]),...opp({o1:[18,-49]})}, sv, {labs:true,vinc:true});
+        if(!lastShort) st++;
+        frame(st,1800,0,'Ricezione: i ricevitori si dispongono', {...rec,o1:OB.o1}, [(sv[0]+r[0])/2,(sv[1]+r[1])/2], {vinc:true});
+        frame(st,800,900,`Riceve ${name(recvZ)}: palla alla PAL`, {}, r, {tags:[[recvZ,'RICEZIONE']]}); st++;
+      } else if(seg==='s'){
+        frame(st,0,900,`Battiamo noi: batte ${info(1,true).lab}`, {...all(z=>ZONE[z]),1:[75,99],...opp()}, [75,95], {labs:true,serving:true,tags:[[1,'BATTUTA']]});
+        frame(st,1400,300,'La palla passa di là: ricevono loro', {}, OB.o6); st++;
+      } else if(seg==='a'||seg==='A'){
+        const h=hitters[nAtt++ % hitters.length], pos=nAtt>1?att2:att;
+        attack(st,pos,h,'La PAL alza, rincorsa degli attaccanti',zn=>`Attacca ${name(h)} da zona ${zn}`,seg==='A'); st++;
+      } else if(seg==='c'){
+        const h=hitters[(nAtt++ +1) % hitters.length];
+        attack(st,att2,h,'Contrattacco: la PAL alza',zn=>`Contrattacco di ${name(h)} da zona ${zn}`,false); st++;
+      } else { const [,x,k]=seg.split(':'); defense(st,+x,k,firstDef); firstDef=false; st++; }
+    }
+  }
+  return F;
+}
+
+// --- campo ---
+function drawCourt(svg, small){
+  if(!small){ // meta campo avversaria (si vede in Difesa e Partita)
+    el('rect',{x:0,y:-58,width:90,height:58,fill:'var(--opp)'},svg);
+    el('line',{x1:0,y1:-30,x2:90,y2:-30,stroke:'#fff','stroke-width':.6},svg);
+    el('path',{d:'M0,-58 V0 H90 V-58',fill:'none',stroke:'var(--ink)','stroke-width':.4,opacity:.35},svg);
+    const o=el('text',{class:'tag lbl',x:45,y:-52},svg); o.textContent='AVVERSARI';
+  }
+  el('rect',{x:0,y:0,width:90,height:90,fill:'var(--floor)'},svg);
+  el('rect',{x:0,y:0,width:90,height:30,fill:'var(--floor2)'},svg);
+  el('rect',{x:0,y:0,width:90,height:90,fill:'none',stroke:'var(--line)','stroke-width':.7},svg);
+  el('line',{x1:0,y1:30,x2:90,y2:30,stroke:'var(--line)','stroke-width':.5},svg);
+  el('rect',{x:-3,y:-3.2,width:96,height:2.4,fill:'var(--ink)'},svg); // rete
+  el('rect',{x:-3,y:-3.2,width:96,height:.7,fill:'var(--red)'},svg);  // nastro
+  const t=el('text',{class:'reteLbl tag lbl',x:45,y:-5.6},svg); t.textContent='RETE';
+  if(!small) for(let z=1;z<=6;z++){ const n=el('text',{x:ZONE[z][0],y:ZONE[z][1]+(z<5&&z>1?11:12),'text-anchor':'middle',fill:'var(--line)',opacity:.45,'font-size':8,'font-weight':800},svg); n.textContent=z; }
+}
+
+const svg=$('svg');
+drawCourt(svg);
+const defs=el('defs',{},svg);
+const mk=el('marker',{id:'ah',viewBox:'0 0 6 6',refX:5,refY:3,markerWidth:4,markerHeight:4,orient:'auto'},defs);
+el('path',{d:'M0,0 L6,3 L0,6 z',fill:'var(--ink)'},mk);
+const shL=el('polygon',{fill:'var(--ink)',opacity:0,'pointer-events':'none'},svg);
+const vinL=el('g',{},svg), arrL=el('g',{},svg), tokL=el('g',{},svg);
+const tagL=el('g',{},svg);
+const ball=el('circle',{r:2.6,fill:'#fff',stroke:'var(--ink)','stroke-width':.8},svg);
+const TOK={};
+for(const id of [...Object.keys(OB),...Object.keys(PL)]){ const g=el('g',{class:'tok'},tokL); el('circle',{r:id[0]==='o'?5:6.2},g); TOK[id]={g,t:el('text',{},g)}; }
+
+// ===== motore: tempo t (ms) -> disegno =====
+let F=[], T=0, t=0, raf=null, stopAt=0, shownStep=-1;
+const lerp=(a,b,u)=>a+(b-a)*u, ease=u=>1-(1-u)*(1-u);
+function load(keep){
+  F=build(S.rot,S.mode); let acc=0;
+  F.forEach(f=>{f.t0=acc; acc+=f.dur+f.hold;}); T=acc;
+  $('bar').max=T; t=keep?Math.min(t,T):0; shownStep=-1;
+  const stp = S.mode==='partita' ? SCEN[S.scen].steps : STEPS[S.mode];
+  $('steps').classList.toggle('five',stp.length>3);
+  const avv=S.mode!=='ric'; // campo avversario visibile
+  svg.setAttribute('viewBox', avv?'-6 -56 102 162':'-6 -9 102 102');
+  svg.querySelector('.reteLbl').style.display=avv?'none':'';
+  $('steps').innerHTML=stp.map((s,i)=>`<button data-s="${i}">${s}</button>`).join('');
+  [...$('rots').children].forEach(b=>b.classList.toggle('on',+b.dataset.r===S.rot));
+  $('casi').hidden=S.mode==='ric';
+  $('casi').innerHTML = S.mode==='partita'
+    ? SCEN.map((c,i)=>`<button data-sc="${i}" class="${i===S.scen?'on':''}">${c.n}</button>`).join('')
+    : CASI.map(([k,l])=>`<button data-k="${k}" class="${k===S.caso?'on':''}">${l}</button>`).join('');
+  $('casi').scrollLeft=0; $('casi').classList.remove('end');
+  draw();
+}
+function draw(){
+  let k=0; while(k<F.length-1 && F[k+1].t0<=t) k++;
+  const f=F[k], pf=F[k-1]||f, u=f.dur?Math.min(1,(t-f.t0)/f.dur):1, e=ease(u), pos={};
+  for(const id in TOK) TOK[id].g.style.display = f.snap[id]?'':'none';
+  const eO=ease(Math.min(1,u*1.4)); // avversari: si muovono un po' piu veloci
+  for(const id in f.snap){ const b=f.snap[id], a=pf.snap[id]||b, k=id[0]==='o'?eO:e, x=lerp(a.x,b.x,k), y=lerp(a.y,b.y,k);
+    TOK[id].g.setAttribute('transform',`translate(${x},${y})`); const me=isMe(id,b.lab); TOK[id].g.setAttribute('class','tok '+(me?'me':b.g)); TOK[id].t.textContent=me?'TU':b.lab;
+    pos[b.zone]=[x,y]; }
+  if(f.ball){ const a=pf.ball||f.ball; ball.style.display=''; ball.setAttribute('transform',`translate(${lerp(a[0],f.ball[0],u)},${lerp(a[1],f.ball[1],u)})`); }
+  else ball.style.display='none';
+  // scritte in campo sui giocatori (MURO, ATTACCO...)
+  tagL.innerHTML='';
+  for(const [id,tx] of f.tags){
+    let x,y,ty;
+    if(Array.isArray(id)){ [x,y]=id; ty=y; }
+    else { const c=TOK[id].g.transform.baseVal[0].matrix; x=c.e; y=c.f; ty=y<0?y-9:y<14?y+12:y-10; }
+    if(tx==='MURO'){ el('rect',{x:x-6,y:-.6,width:12,height:1.6,rx:.8,fill:'var(--red)'},tagL); ty=4.2; x+= x>45?-11:11; } // mani sopra la rete; scritta accanto a chi salta
+    const half=tx.length*1.35; x=Math.min(90+4-half,Math.max(-4+half,x)); // non uscire dal disegno
+    el('text',{class:'tag',x,y:ty+.2},tagL).textContent=tx; }
+  // sovrapposizioni
+  // spicchio coperto dal muro: leggero
+  if(f.shadow){ shL.setAttribute('points',f.shadow.map(q=>q.join(',')).join(' ')); shL.setAttribute('opacity',.08); } else shL.setAttribute('opacity',0);
+  vinL.innerHTML='';
+  if(S.vinc && f.vinc){
+    if(f.serving) pos[1]=ZONE[1]; // chi batte non ha vincoli
+    const pair=(a,b,ok)=>el('line',{class:'vin '+(ok?'ok':'ko'),x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1]},vinL);
+    LR.forEach(([a,b])=>pair(a,b,pos[a][0]<pos[b][0])); FB.forEach(([a,b])=>pair(a,b,pos[a][1]<pos[b][1]));
+  }
+  // frecce: solo per chi si sposta in questo momento; compaiono con il movimento e spariscono poco dopo l'arrivo
+  if(k!==draw.kf){ draw.kf=k; arrL.innerHTML='';
+    if(k>0 && f.dur) Object.keys(f.snap).filter(id=>id[0]!=='o'&&pf.snap[id])
+      .map(id=>{ const a=pf.snap[id], b=f.snap[id]; return {a,b,d:Math.hypot(b.x-a.x,b.y-a.y)}; })
+      .filter(m=>m.d>=16).sort((m,n)=>n.d-m.d).slice(0,3) // al massimo 3 frecce: i movimenti piu lunghi
+      .forEach(({a,b,d})=>{ const dx=b.x-a.x, dy=b.y-a.y, q=7/d;
+        el('line',{class:'arr',x1:a.x+dx*q,y1:a.y+dy*q,x2:b.x-dx*q,y2:b.y-dy*q,'marker-end':'url(#ah)'},arrL); }); }
+  const ta=t-f.t0-f.dur; arrL.style.opacity = !f.dur ? 0 : ta<500 ? .8 : ta<1000 ? .8*(1-(ta-500)/500) : 0;
+  if(f.step!==shownStep){ shownStep=f.step; stepChanged(f.step); }
+  if(f.cap!==draw.cap){ draw.cap=f.cap; const i=f.cap.search(/\. |: /), h=i<0?f.cap:f.cap.slice(0,i), r=i<0?'':f.cap.slice(i+2);
+    $('cap').innerHTML=''; const b=document.createElement('b'); b.textContent=h; $('cap').append(b);
+    if(r){ const sp=document.createElement('span'); sp.textContent=r[0].toUpperCase()+r.slice(1); $('cap').append(sp); } }
+  $('bar').value=t; $('bar').style.setProperty('--p',(T?t/T*100:0)+'%');
+}
+// spiegazione: nomi dei ruoli al posto delle sigle (il titolo in grassetto, es. <b>P4</b> = rotazione, resta com'e)
+const RUOLO=[[/\bdue P4\b/g,'due schiacciatori'],[/\bdel P4\b/g,'dello schiacciatore'],[/\bC\/L\b/g,'centrale/libero'],
+  [/\bP4\b/g,'schiacciatore'],[/\bOP\b/g,'opposto'],[/\bPAL\b/g,'palleggiatrice'],[/\bC\b/g,'centrale'],[/\bL\b/g,'libero']];
+const nomi=h=>h.split(/(<b>.*?<\/b>)/).map(x=>x.startsWith('<b>')?x:RUOLO.reduce((t,[r,n])=>t.replace(r,n),x)).join('').replace(/([·.] )([a-z])/g,(m,q,c)=>q+c.toUpperCase()); // inizio frase maiuscolo
+function stepChanged(st){
+  [...$('steps').children].forEach((b,i)=>{b.classList.toggle('on',i===st); b.classList.toggle('past',i<st);});
+  const p=S.rot, lu=lineup(p), front=[2,3,4].map(z=>PL[lu[z]][0]);
+  const cG=S.under?'F':PL[lu[[2,3,4].find(z=>PL[lu[z]][0]==='C')]][1];
+  const defTxt=`<b>P${p} · difesa</b> · 6 arretrato. Dietro: ${front.includes('PAL')?'OP':'PAL'} in 1, P4 in 6, ${S.lib?'L':'C'} in 5. Muro: `+
+    (S.under?'la centrale mura al centro, le giocatrici di prima linea murano il loro lato.':cG==='M'?'a 1, mura solo il centrale uomo.':'la centrale (donna) mura al centro, gli uomini di prima linea murano il loro lato; dove non c’è un uomo mura la centrale.')+
+    (S.mode==='def'&&S.lib&&PL[lu[1]][0]==='C'?' Batte il centrale, poi entra il libero.':'');
+  const P=`<b>P${p}</b> · `;
+  $('note').innerHTML = nomi(S.mode==='ric' ? NOTE[p] : S.mode==='def' ? defTxt : P+SCEN[S.scen].d);
+}
+function tick(now){
+  t=Math.min(stopAt, t+(now-tick.last)); tick.last=now; draw();
+  if(t<stopAt) raf=requestAnimationFrame(tick); else stop();
+}
+function play(to){ cancelAnimationFrame(raf); if(t>=to) t=0; stopAt=to; tick.last=performance.now(); $('play').classList.add('run'); raf=requestAnimationFrame(tick); }
+function stop(){ cancelAnimationFrame(raf); raf=null; $('play').classList.remove('run'); }
+
+$('rots').innerHTML=[1,2,3,4,5,6].map(r=>`<button data-r="${r}">P${r}</button>`).join('');
+$('rots').onclick=e=>{const r=e.target.dataset.r; if(r){stop(); S.rot=+r; load();}};
+$('steps').onclick=e=>{const s=e.target.dataset.s; if(s===undefined) return;
+  const first=F.find(f=>f.step===+s), last=[...F].reverse().find(f=>f.step===+s);
+  t=first.t0; draw(); play(last.t0+last.dur+last.hold);};
+$('modes').onclick=e=>{const m=e.target.dataset.m; if(!m) return; stop();
+  [...$('modes').children].forEach(b=>b.classList.toggle('on',b===e.target));
+  const st=m==='falli'||m==='regole'; // schede statiche
+  $('rotTop').hidden=$('rotMore').hidden=st; $('falliView').hidden=m!=='falli'; $('regoleView').hidden=m!=='regole'; $('screen').classList.toggle('short',st);
+  if(!st){S.mode=m; load();}};
+$('lib').onchange=e=>{S.lib=e.target.checked; load(true);};
+// caso: rigioca la fase di muro corrente con il nuovo esito
+$('casi').onscroll=e=>{const c=e.target; c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);};
+$('casi').onclick=e=>{ const sc=e.target.dataset.sc; if(sc!==undefined){ stop(); S.scen=+sc; load(); play(T); return; }
+  const k=e.target.dataset.k; if(!k) return; S.caso=k; const st=Math.max(2,shownStep); load(); $('steps').children[st].click(); };
+
+// ===== il tuo ruolo: salvato sul telefono =====
+// ME = {r:'PAL'|'C'|'P4'|'OP'|'L', g:'M'|'F'} oppure null (vista generale)
+// localStorage puo mancare (navigazione privata): in quel caso si richiede il ruolo a ogni apertura
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let ME = JSON.parse(store.get('ruolo')||'null');
+function setCat(c,init){ S.under=c==='U'; if(!init) store.set('cat',c); }
+setCat(store.get('cat')||'O', true); // senza scelta salvata: Over (misto)
+let meId = null;
+function setMe(v){
+  ME=v;
+  // giocatore corrispondente: stesso ruolo e sesso, altrimenti il primo con quel ruolo
+  meId = v && v.r!=='L' ? (Object.keys(PL).find(id=>PL[id][0]===v.r&&(S.under?'F':PL[id][1])===v.g) || Object.keys(PL).find(id=>PL[id][0]===v.r)) : null;
+  if(v && v.r==='L'){ S.lib=true; $('lib').checked=true; }
+  $('meBtn').classList.toggle('set',!!v);
+  if(F.length) load(true);
+}
+const isMe=(id,lab)=> !!ME && (ME.r==='L' ? lab==='L' : id===meId && lab!=='L');
+const pick={r:null,g:null,cat:null};
+function dlgSync(){
+  [...$('meRoles').children].forEach(b=>b.classList.toggle('sel',b.dataset.r===pick.r));
+  [...$('meCat').children].forEach(b=>b.classList.toggle('sel',b.dataset.c===pick.cat));
+  [...$('meSex').children].forEach(b=>b.classList.toggle('sel',b.dataset.g===pick.g));
+  $('meSex').hidden=pick.cat==='U'; // Under: solo femminile, niente scelta del genere
+  $('meOk').disabled=!(pick.cat&&pick.r&&(pick.g||pick.cat==='U'));
+  $('meGen').disabled=!pick.cat;
+}
+$('meCat').onclick=e=>{ const c=e.target.dataset.c; if(c){pick.cat=c; dlgSync();} };
+$('meRoles').onclick=e=>{ if(e.target.dataset.r){pick.r=e.target.dataset.r; dlgSync();} };
+$('meSex').onclick=e=>{ const b=e.target.closest('button'); if(b){pick.g=b.dataset.g; dlgSync();} };
+const save=v=>{ if(pick.cat) setCat(pick.cat); setMe(v); store.set('ruolo',JSON.stringify(v)); $('meDlg').close(); };
+$('meOk').onclick=()=>save({r:pick.r, g:pick.cat==='U'?'F':pick.g});
+$('meGen').onclick=()=>save(null);
+$('meBtn').onclick=()=>{ Object.assign(pick, ME||{r:null,g:null}, {cat:store.get('cat')}); if(!pick.cat) pick.g=null; dlgSync(); $('meDlg').showModal(); };
+$('vinc').onchange=e=>{S.vinc=e.target.checked; draw();};
+$('bar').oninput=e=>{stop(); $('bar').classList.remove('nudge'); t=+e.target.value; draw();};
+$('bar').classList.add('nudge'); // pulsa all'inizio per far capire che si trascina
+$('play').onclick=()=> raf ? stop() : play(T);
+
+// swipe: sinistra = rotazione successiva (ordine di gioco 1→6→5→4→3→2)
+let x0=null;
+$('court').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+$('court').addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null;
+  if(Math.abs(dx)<50) return; stop(); const i=ORDER.indexOf(S.rot); S.rot=ORDER[(i+(dx<0?1:5))%6]; load(); });
+
+// --- pagina falli ---
+function mini(pos, bad=[], showVinc=true){
+  const s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox','-6 -9 102 106'); s.setAttribute('class','c');
+  drawCourt(s,true);
+  if(showVinc){
+    LR.forEach(([a,b])=>el('line',{class:'vin '+(pos[a][0]<pos[b][0]?'ok':'ko'),x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1]},s));
+    FB.forEach(([a,b])=>el('line',{class:'vin '+(pos[a][1]<pos[b][1]?'ok':'ko'),x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1]},s));
+  }
+  for(let z=1;z<=6;z++){ const g=el('g',{class:'tok '+(bad.includes(z)?'M':'Z'),transform:`translate(${pos[z][0]},${pos[z][1]})`},s);
+    el('circle',{r:6.2,style:bad.includes(z)?'fill:var(--red)':''},g); el('text',{},g).textContent=z; }
+  return s.outerHTML;
+}
+const fig=(svg,cap)=>`<figure>${svg}<figcaption>${cap}</figcaption></figure>`;
+const Z=JSON.parse(JSON.stringify(ZONE));
+const mod=(ch)=>Object.assign(JSON.parse(JSON.stringify(ZONE)),ch);
+$('falliView').innerHTML=`
+  <h2>La regola</h2>
+  <p class="newRule"><span class="badge">NUOVA 2025-28</span> Il fallo di posizione vale solo per la <b>squadra che riceve</b>. Quando battiamo noi possiamo stare dove vogliamo (regola 7.4).</p>
+  <p>Nel momento in cui <b>la battuta avversaria parte</b>, ogni giocatore deve rispettare l'ordine solo con i <b>vicini</b>: chi sta a fianco (sinistra/destra) e chi sta davanti/dietro nella stessa colonna. Conta la posizione dei <b>piedi</b> a terra. Dopo il colpo di battuta ci si muove liberi.</p>
+  <div class="ex">
+    ${fig(mini(Z),'<b>Vicini vincolati</b><br>linee verdi = coppie da rispettare')}
+    ${fig(mini(Z,[],false),'<b>Avanti</b>: 4-3-2 · <b>dietro</b>: 5-6-1<br>chi batte (zona 1) è libero')}
+  </div>
+  <h2>Fallo avanti/dietro</h2>
+  <p>Ogni giocatore di seconda linea deve stare <b>più lontano dalla rete</b> del suo compagno di colonna: 5 dietro 4, 6 dietro 3, 1 dietro 2.</p>
+  <div class="ex">
+    ${fig(mini(mod({6:[45,20],3:[45,30]}),[6,3]),'<span class="ko">✗ Fallo</span>: 6 è più avanti di 3')}
+    ${fig(mini(mod({1:[78,24],2:[72,40]}),[1,2]),'<span class="ko">✗ Fallo</span>: 2 è dietro a 1')}
+  </div>
+  <h2>Fallo destra/sinistra</h2>
+  <p>Nella stessa linea l'ordine da sinistra a destra (guardando la rete) è <b>4-3-2</b> davanti e <b>5-6-1</b> dietro.</p>
+  <div class="ex">
+    ${fig(mini(mod({2:[38,12],3:[52,12]}),[2,3]),'<span class="ko">✗ Fallo</span>: 2 è a sinistra di 3')}
+    ${fig(mini(mod({5:[50,66],6:[38,74]}),[5,6]),'<span class="ko">✗ Fallo</span>: 5 è a destra di 6')}
+  </div>
+  <h2>Sembra fallo ma non lo è</h2>
+  <p>I giocatori <b>non vicini</b> non hanno vincoli tra loro: è questo che permette di nascondere la palleggiatrice e i non ricevitori.</p>
+  <div class="ex">
+    ${fig(mini(mod({5:[10,22],4:[8,8],6:[45,64],3:[30,10]})),'<span class="ok">✓ Regolare</span>: 5 davanti a 3 (non sono vicini)')}
+    ${fig(mini(mod({1:[60,60],6:[45,72],2:[75,40]})),'<span class="ok">✓ Regolare</span>: 1 più avanti di 6 (stessa linea, conta solo destra/sinistra)')}
+  </div>
+  <p style="margin-top:12px">Suggerimento: nelle rotazioni attiva <b>Mostra sovrapposizioni</b> per vedere le coppie vincolate in formazione e in ricezione.</p>`;
+
+// controllo: tutte le ricezioni devono essere regolari
+for(const p in RIC) console.assert(legal(RIC[p]), 'Ricezione P'+p+' irregolare');
+console.assert(legal(ZONE),'zone base');
+
+// --- scheda Regole (sintesi, non il testo ufficiale) ---
+const N='<span class="badge">NUOVA 2025-28</span>';
+$('regoleView').innerHTML=`
+  <h2>Regole di gioco 2025-2028</h2>
+  <p>Edizione FIVB/FIPAV in vigore dal <b>1° luglio 2025</b>: è quella valida anche per la stagione <b>2026/27</b>. In <span class="badge">rosso</span> le novità rispetto al 2021-24. Questa è una sintesi: per i casi dubbi fa fede il testo ufficiale.</p>
+  <h3>Punteggio</h3><ul>
+    <li>Ogni azione assegna un punto (rally point). Set a <b>25</b> con 2 punti di scarto; tie-break a <b>15</b>.</li></ul>
+  <h3>Posizioni e rotazione</h3><ul>
+    <li class="newRule">${N} Al momento della battuta solo la <b>squadra che riceve</b> deve rispettare l'ordine di rotazione. La squadra che batte può stare <b>dove vuole</b> (7.4).</li>
+    <li class="newRule">${N} Dopo il colpo di battuta i giocatori di <b>entrambe</b> le squadre si muovono liberi (7.4.4).</li>
+    <li>Quando si conquista il servizio si ruota di una posizione in senso orario. Vedi la scheda <b>Falli</b>.</li></ul>
+  <h3>Battuta</h3><ul>
+    <li>8 secondi dal fischio per battere; la palla va lanciata o lasciata e colpita con una mano.</li>
+    <li class="newRule">${N} Velo: durante la battuta nessun giocatore della squadra che batte può alzare le mani sopra la testa finché la palla non ha passato la rete (12.5.3).</li>
+    <li>Vietato coprire al ricevitore la vista del battitore e della traiettoria (velo).</li></ul>
+  <h3>Tocchi</h3><ul>
+    <li>Massimo 3 tocchi per squadra, il muro non conta. Lo stesso giocatore non tocca due volte di fila (tranne dopo il muro).</li>
+    <li>Sul primo tocco sono ammessi più contatti consecutivi in un'unica azione. La palla non va mai trattenuta o lanciata.</li>
+    <li class="newRule">${N} Contatto simultaneo e prolungato di due avversari sopra la rete: si gioca anche se il contatto finisce sopra il campo avversario (9.1.2.3).</li></ul>
+  <h3>Palla fuori dalle aste</h3><ul>
+    <li class="newRule">${N} Una palla finita nella zona libera avversaria passando fuori dalle aste si può recuperare <b>solo se arriva dal primo tocco</b>, e va rimandata fuori dalle aste dallo stesso lato, altrimenti è fuori (10.1.2).</li>
+    <li class="newRule">${N} Se arriva dal <b>2° o 3° tocco</b> è fuori appena attraversa il piano della rete (10.1.2.3).</li></ul>
+  <h3>Rete e invasione</h3><ul>
+    <li>Toccare la rete tra le aste mentre si gioca la palla è fallo.</li>
+    <li>Sotto rete il piede può entrare nel campo avversario se una parte resta sulla linea centrale o sopra di essa, senza disturbare gli avversari.</li>
+    <li class="newRule">${N} La mano può passare oltre la rete <b>dopo</b> il colpo d'attacco, se il contatto è avvenuto nel proprio spazio (11.1.2).</li></ul>
+  <h3>Attacco e muro</h3><ul>
+    <li>Chi è in seconda linea attacca sopra il bordo della rete solo staccando da dietro la linea dei 3 m (può atterrare davanti).</li>
+    <li>Murano solo i giocatori di prima linea. Il tocco di muro non conta tra i 3 e dopo il muro chiunque può toccare, anche chi ha murato.</li>
+    <li>Vietato murare o attaccare direttamente la battuta avversaria sopra la rete.</li></ul>
+  <h3>Libero</h3><ul>
+    <li>Gioca solo in seconda linea; non mura, non attacca sopra il bordo della rete.</li>
+    <li>Se alza in palleggio da davanti ai 3 m, la palla non può essere attaccata sopra la rete.</li>
+    <li>Entra ed esce senza contare come sostituzione, ma tra un'uscita e un rientro serve un'azione di gioco.</li>
+    <li class="newRule">${N} Se l'unico libero non può più giocare, a nominarne uno nuovo può essere anche il vice allenatore (19.4.2).</li></ul>
+  <h3>Interruzioni</h3><ul>
+    <li>2 time-out da 30 secondi per set e 6 sostituzioni per set.</li>
+    <li>Chi inizia il set può uscire e rientrare una volta, solo al posto di chi l'aveva sostituito.</li></ul>
+  <h3>Da sapere</h3><ul>
+    <li>Nel 2026 la FIVB sta <b>sperimentando</b> altre regole (8 sostituzioni, ricezione libera fuori rotazione, doppio tocco in alzata) solo in VNL, Mondiali U17 e campionati continentali: <b>non valgono</b> per i nostri campionati.</li>
+    <li>Campionati misti (CSI, UISP…): possono avere regole in più, per esempio altezza della rete o vincoli uomo/donna. Controllate il regolamento del vostro campionato.</li></ul>
+  <p class="src">Fonti: <a href="https://www.fivb.com/volleyball/the-game/official-volleyball-rules/" target="_blank" rel="noopener">FIVB Official Volleyball Rules</a> · <a href="https://www.federvolley.it/" target="_blank" rel="noopener">FIPAV Regole di Gioco 2025-2028</a> · <a href="https://www.fivb.com/fivb-board-of-administration-approves-rule-tests-for-2026-competitions/" target="_blank" rel="noopener">FIVB, test 2026</a></p>`;
+
+setMe(ME);
+load();
+if(store.get('ruolo')===null) $('meBtn').click(); // primo accesso: chiedi il ruolo
+</script>
+</body>
+</html>
