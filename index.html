@@ -165,7 +165,7 @@
   .gen{width:100%;margin-top:6px;border:0;background:none;color:var(--ink2);font:600 15px var(--body);padding:9px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .how{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}
   .dlgX{margin-left:auto;border:0;background:none;color:#fff;font-size:20px;line-height:1;padding:4px 2px;cursor:pointer}
-  .vid{display:block;width:min(100%,220px);height:auto;aspect-ratio:1;margin:0 auto 12px;border:1px solid var(--rule);border-radius:10px;background:var(--tint)}
+  .vid{display:block;width:min(100%,220px);aspect-ratio:1;margin:0 auto 12px;border:1px solid var(--rule);border-radius:10px;background:var(--tint) center/cover no-repeat;-webkit-touch-callout:none;user-select:none}
   .how.sync li{color:var(--mut);transition:color .2s} .how.sync li.on{color:var(--ink)}
   .how svg{width:16px;height:16px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.6}
   .gen:disabled{opacity:.4;cursor:default}
@@ -224,7 +224,7 @@
       <p id="appIntro">Metti le rotazioni nella schermata Home: si aprono a tutto schermo, come un'app, anche senza connessione.</p>
       <button class="okBtn" id="appGo" hidden>Aggiungi alla schermata Home</button>
       <div id="howIos" hidden>
-      <img class="vid" id="vidIos" data-src="video/installa-iphone.webp" width="360" height="360" alt="Animazione: come aggiungere il sito alla schermata Home in Safari">
+      <div class="vid" id="vidIos" data-src="video/installa-iphone.webp" role="img" aria-label="Animazione: come aggiungere il sito alla schermata Home in Safari"></div>
       <ol class="how sync" id="stepsIos">
         <li>Tocca <b>☰</b> (o <b>•••</b>), poi <b>Condividi</b>.</li>
         <li>Scorri e tocca <b>Aggiungi alla schermata Home</b>.</li>
@@ -232,7 +232,7 @@
       </ol>
       </div>
       <div id="howAnd" hidden>
-      <img class="vid" id="vidAnd" data-src="video/installa-android.webp" width="360" height="360" alt="Animazione: come installare il sito come app in Chrome per Android">
+      <div class="vid" id="vidAnd" data-src="video/installa-android.webp" role="img" aria-label="Animazione: come installare il sito come app in Chrome per Android"></div>
       <ol class="how sync" id="stepsAnd">
         <li>Tocca <b>⋮</b> in alto a destra.</li>
         <li>Scorri e tocca <b>Installa e crea scorciatoia</b> (o <b>Installa app</b>).</li>
@@ -790,12 +790,12 @@ const ANIM={vidIos:['stepsIos',6.402,[0,2.5,4.6]], vidAnd:['stepsAnd',9.174,[0,1
 let animT=null;
 function playVid(id){
   clearInterval(animT); if(!id) return;
-  const img=$(id), [ol,len,at]=ANIM[id];
-  img.onload=()=>{ const t0=performance.now(); clearInterval(animT);
+  const box=$(id), img=new Image(), [ol,len,at]=ANIM[id];
+  img.onload=()=>{ box.style.backgroundImage=`url("${img.src}")`; const t0=performance.now(); clearInterval(animT);
     animT=setInterval(()=>{ const t=(performance.now()-t0)/1000%len;
       [...$(ol).children].forEach((li,i)=>li.classList.toggle('on', t>=at[i] && t<(at[i+1]??99))); },100); };
-  img.k=img.k==='a'?'b':'a';   // alterna due indirizzi: l'animazione riparte dal primo fotogramma senza riscaricarla ogni volta
-  img.src=img.dataset.src+'?'+img.k;
+  box.k=box.k==='a'?'b':'a';   // alterna due indirizzi: l'animazione riparte dal primo fotogramma senza riscaricarla ogni volta
+  img.src=box.dataset.src+'?'+box.k;   // sfondo e non <img>: su Android toccarla non apre Google Lens
 }
 $('appGo').onclick=async()=>{
   instEv.prompt(); const {outcome}=await instEv.userChoice; instEv=null;
