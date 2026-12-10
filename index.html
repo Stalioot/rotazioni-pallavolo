@@ -164,6 +164,53 @@
   .okBtn:disabled{background:var(--rule);color:var(--mut);cursor:default}
   .gen{width:100%;margin-top:6px;border:0;background:none;color:var(--ink2);font:600 15px var(--body);padding:9px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .how{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}
+  /* animazione dell'installazione a mano: 4 scene in 10 s, i passi scritti si accendono a turno */
+  .demo{--t:10s;position:relative;width:150px;height:250px;margin:2px auto 12px;border:6px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;font:600 8.5px/1.2 var(--body);color:var(--ink)}
+  .demo>div,.demo>div>div:not(.d-row),.demo i{position:absolute}
+  .d-pg{inset:0;animation:d-pg var(--t) infinite}
+  .d-url{left:8px;right:8px;height:16px;border-radius:8px;background:var(--tint);color:var(--mut);padding:4px 8px;font-size:7.5px}
+  .ios .d-url{bottom:27px} .and .d-url{top:6px;right:24px}
+  .d-ln{left:10px;right:10px;height:6px;border-radius:3px;background:var(--rule)}
+  .d-bar{left:0;right:0;bottom:0;height:22px;border-top:1px solid var(--rule);background:var(--tint)}
+  .d-btn{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .d-btn svg{width:12px;height:12px;fill:none;stroke:var(--m);stroke-width:1.8}
+  .ios .d-btn{left:60px;bottom:2px} .and .d-btn{right:4px;top:5px}
+  .d-menu{background:#fff;animation:d-menu var(--t) infinite}
+  .ios .d-menu{left:0;right:0;bottom:0;height:150px;border-radius:12px 12px 0 0;background:var(--tint);padding:24px 8px 0;--m0:translateY(105%)}
+  .and .d-menu{top:4px;right:4px;width:112px;border-radius:6px;box-shadow:0 3px 12px #0004;--m0:scale(.2);transform-origin:top right}
+  .d-row{height:22px;padding:6px 6px;border-bottom:1px solid var(--rule);font-size:7.5px;white-space:nowrap;overflow:hidden}
+  .ios .d-row{background:#fff}
+  .d-row.go{animation:d-hi var(--t) infinite}
+  .d-add{inset:0;animation:d-add var(--t) infinite}
+  .ios .d-add{background:var(--tint)}
+  .and .d-add{background:#0006}
+  .d-top{left:0;right:0;top:0;height:28px;display:flex;justify-content:space-between;padding:10px 8px 0;color:var(--m)}
+  .d-card{left:10px;right:10px;background:#fff;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px}
+  .ios .d-card{top:36px} .and .d-card{top:70px;height:100px;flex-wrap:wrap;align-content:space-between}
+  .d-card img{width:30px;height:30px;border-radius:7px}
+  .d-ok{width:100%;text-align:right;color:var(--m);font-weight:800}
+  .d-home{inset:0;background:var(--ink);padding:18px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;align-content:start;animation:d-home var(--t) infinite}
+  .d-home b{aspect-ratio:1;border-radius:7px;background:#ffffff26}
+  .d-home img{width:100%;border-radius:7px;animation:d-pop var(--t) infinite}
+  .demo i{left:0;top:0;width:18px;height:18px;border-radius:50%;background:#1c2533b0;border:2px solid #fff;animation:d-fing var(--t) infinite}
+  .ios i{--x0:60px;--y0:240px;--x1:60px;--y1:218px;--x2:60px;--y2:158px;--x3:106px;--y3:5px}
+  .and i{--x0:119px;--y0:40px;--x1:119px;--y1:5px;--x2:69px;--y2:50px;--x3:96px;--y3:146px}
+  @keyframes d-pg{0%,74%{opacity:1}76%,100%{opacity:0}}
+  @keyframes d-menu{0%,22%{opacity:0;transform:var(--m0)}27%,49%{opacity:1;transform:none}51%,100%{opacity:0;transform:none}}
+  @keyframes d-hi{0%,40%{background:#fff}42%,49%{background:var(--rule)}51%,100%{background:#fff}}
+  @keyframes d-add{0%,50%{opacity:0}53%,74%{opacity:1}76%,100%{opacity:0}}
+  @keyframes d-home{0%,75%{opacity:0}78%,100%{opacity:1}}
+  @keyframes d-pop{0%,79%{transform:scale(0)}85%{transform:scale(1.15)}89%,100%{transform:scale(1)}}
+  @keyframes d-fing{
+    0%{opacity:0;transform:translate(var(--x0),var(--y0))}
+    8%,15%,21%,30%{opacity:1;transform:translate(var(--x1),var(--y1))} 18%{transform:translate(var(--x1),var(--y1)) scale(.65)}
+    38%,44%,54%{transform:translate(var(--x2),var(--y2))} 41%{transform:translate(var(--x2),var(--y2)) scale(.65)}
+    62%,68%{opacity:1;transform:translate(var(--x3),var(--y3))} 65%{transform:translate(var(--x3),var(--y3)) scale(.65)}
+    74%,100%{opacity:0;transform:translate(var(--x3),var(--y3))}}
+  .how.anim li{color:var(--mut);animation:d-step var(--t,10s) infinite}
+  .how.anim li:nth-child(2){animation-delay:-7.5s} .how.anim li:nth-child(3){animation-delay:-5s}
+  @keyframes d-step{0%,24%{color:var(--ink)}26%,100%{color:var(--mut)}}
+  @media (prefers-reduced-motion:reduce){.demo *,.how.anim li{animation-play-state:paused}}
   .how svg{width:16px;height:16px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.6}
   .gen:disabled{opacity:.4;cursor:default}
 </style>
@@ -220,15 +267,34 @@
     <div class="dlgBody">
       <p>Metti le rotazioni nella schermata Home: si aprono a tutto schermo, come un'app, anche senza connessione.</p>
       <button class="okBtn" id="appGo" hidden>Aggiungi alla schermata Home</button>
-      <ol class="how" id="howIos" hidden>
+      <div id="howIos" hidden>
+      <div class="demo ios" aria-hidden="true">
+        <div class="d-pg"><div class="d-ln" style="top:14px"></div><div class="d-ln" style="top:26px"></div><div class="d-ln" style="top:38px"></div><div class="d-ln" style="top:56px"></div><div class="d-ln" style="top:68px"></div><div class="d-ln" style="top:80px"></div><div class="d-url">stalioot.github.io</div><div class="d-bar"></div><div class="d-btn"><svg viewBox="0 0 16 16"><path d="M8 1v9M5 4l3-3 3 3M4 7H2.5v7.5h11V7H12"/></svg></div></div>
+        <div class="d-menu"><div class="d-row">Copia</div><div class="d-row">Aggiungi ai preferiti</div><div class="d-row go">Aggiungi alla schermata Home</div></div>
+        <div class="d-add"><div class="d-top"><span>Annulla</span><b>Aggiungi</b></div><div class="d-card"><img src="icons/icon-192.png" alt="">Rotazioni Volley</div></div>
+        <div class="d-home"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><img src="icons/icon-192.png" alt=""></div>
+        <i></i>
+      </div>
+      <ol class="how anim">
         <li>Tocca <b>Condividi</b> <svg viewBox="0 0 16 16"><path d="M8 1v9M5 4l3-3 3 3M4 7H2.5v7.5h11V7H12"/></svg> (in Safari nuovo è dentro <b>•••</b>).</li>
         <li>Scorri e tocca <b>Aggiungi alla schermata Home</b>.</li>
         <li>Tocca <b>Aggiungi</b>.</li>
       </ol>
-      <ol class="how" id="howAnd" hidden>
+      </div>
+      <div id="howAnd" hidden>
+      <div class="demo and" aria-hidden="true">
+        <div class="d-pg"><div class="d-ln" style="top:34px"></div><div class="d-ln" style="top:46px"></div><div class="d-ln" style="top:58px"></div><div class="d-ln" style="top:76px"></div><div class="d-ln" style="top:88px"></div><div class="d-ln" style="top:100px"></div><div class="d-url">stalioot.github.io</div><div class="d-btn">⋮</div></div>
+        <div class="d-menu"><div class="d-row">Nuova scheda</div><div class="d-row">Cronologia</div><div class="d-row go">Installa app</div></div>
+        <div class="d-add"><div class="d-card"><img src="icons/icon-192.png" alt="">Rotazioni Volley<div class="d-ok">Annulla &nbsp; Installa</div></div></div>
+        <div class="d-home"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><img src="icons/icon-192.png" alt=""></div>
+        <i></i>
+      </div>
+      <ol class="how anim">
         <li>Apri il menu <b>⋮</b> del browser.</li>
         <li>Tocca <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</li>
+        <li>Conferma con <b>Installa</b>.</li>
       </ol>
+      </div>
       <p id="appOk" hidden><b>Fatto:</b> trovi l'app nella schermata Home.</p>
       <button class="gen" id="appX">Chiudi</button>
     </div>
