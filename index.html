@@ -231,11 +231,14 @@
         <li>Tocca <b>Aggiungi</b>.</li>
       </ol>
       </div>
-      <ol class="how" id="howAnd" hidden>
-        <li>Apri il menu <b>⋮</b> del browser.</li>
-        <li>Tocca <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</li>
-        <li>Conferma con <b>Installa</b>.</li>
+      <div id="howAnd" hidden>
+      <video class="vid" id="vidAnd" src="video/installa-android.mp4" muted loop playsinline preload="none" width="384" height="384" aria-label="Video: come installare il sito come app in Chrome per Android"></video>
+      <ol class="how sync" id="stepsAnd">
+        <li>Tocca <b>⋮</b> in alto a destra.</li>
+        <li>Scorri e tocca <b>Installa e crea scorciatoia</b> (o <b>Installa app</b>).</li>
+        <li>Tocca <b>Installa</b>, poi ancora <b>Installa</b>.</li>
       </ol>
+      </div>
       <p id="appOk" hidden><b>Fatto:</b> trovi l'app nella schermata Home.</p>
     </div>
   </dialog>
@@ -778,19 +781,25 @@ let instEv=null;
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instEv=e; });
 const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 $('appBtn').onclick=()=>{
-  $('appGo').hidden=!instEv; $('howIos').hidden=!ios; $('appIntro').hidden=ios; $('howAnd').hidden=ios||!!instEv; $('appOk').hidden=true;
+  $('appGo').hidden=!instEv; $('howIos').hidden=!ios; $('howAnd').hidden=ios||!!instEv; $('appIntro').hidden=ios||!instEv; $('appOk').hidden=true;
   $('appDlg').showModal();
-  if(ios){ const v=$('vidIos'); v.currentTime=0; if(matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls=true; else v.play().catch(()=>v.controls=true); }
+  playVid(ios?'vidIos':instEv?null:'vidAnd');
 };
+function playVid(id){
+  if(!id) return; const v=$(id); v.currentTime=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls=true; else v.play().catch(()=>v.controls=true);
+}
 // i passi scritti si accendono insieme al video (secondi in cui inizia ogni passo)
-$('vidIos').ontimeupdate=e=>{ const t=e.target.currentTime; [...$('stepsIos').children].forEach((li,i)=>li.classList.toggle('on', t>=[0,2.5,4.6][i] && t<[2.5,4.6,99][i])); };
+const syncSteps=(v,ol,at)=>v.ontimeupdate=()=>[...$(ol).children].forEach((li,i)=>li.classList.toggle('on', v.currentTime>=at[i] && v.currentTime<(at[i+1]??99)));
+syncSteps($('vidIos'),'stepsIos',[0,2.5,4.6]);
+syncSteps($('vidAnd'),'stepsAnd',[0,1.4,5.2]);
 $('appGo').onclick=async()=>{
   instEv.prompt(); const {outcome}=await instEv.userChoice; instEv=null;
   $('appGo').hidden=true;
-  if(outcome==='accepted') $('appOk').hidden=false; else $('howAnd').hidden=false;
+  if(outcome==='accepted') $('appOk').hidden=false; else { $('howAnd').hidden=false; $('appIntro').hidden=true; playVid('vidAnd'); }
 };
 $('appX').onclick=()=>$('appDlg').close();
-$('appDlg').onclose=()=>$('vidIos').pause();
+$('appDlg').onclose=()=>{ $('vidIos').pause(); $('vidAnd').pause(); };
 addEventListener('appinstalled',()=>{ instEv=null; });
 
 if(store.get('ruolo')===null) $('meBtn').click(); // primo accesso: chiedi il ruolo
