@@ -224,7 +224,7 @@
       <p id="appIntro">Metti le rotazioni nella schermata Home: si aprono a tutto schermo, come un'app, anche senza connessione.</p>
       <button class="okBtn" id="appGo" hidden>Aggiungi alla schermata Home</button>
       <div id="howIos" hidden>
-      <video class="vid" id="vidIos" src="video/installa-iphone.mp4" muted loop playsinline preload="none" width="384" height="384" aria-label="Video: come aggiungere il sito alla schermata Home in Safari"></video>
+      <img class="vid" id="vidIos" data-src="video/installa-iphone.webp" width="360" height="360" alt="Animazione: come aggiungere il sito alla schermata Home in Safari">
       <ol class="how sync" id="stepsIos">
         <li>Tocca <b>☰</b> (o <b>•••</b>), poi <b>Condividi</b>.</li>
         <li>Scorri e tocca <b>Aggiungi alla schermata Home</b>.</li>
@@ -232,7 +232,7 @@
       </ol>
       </div>
       <div id="howAnd" hidden>
-      <video class="vid" id="vidAnd" src="video/installa-android.mp4" muted loop playsinline preload="none" width="384" height="384" aria-label="Video: come installare il sito come app in Chrome per Android"></video>
+      <img class="vid" id="vidAnd" data-src="video/installa-android.webp" width="360" height="360" alt="Animazione: come installare il sito come app in Chrome per Android">
       <ol class="how sync" id="stepsAnd">
         <li>Tocca <b>⋮</b> in alto a destra.</li>
         <li>Scorri e tocca <b>Installa e crea scorciatoia</b> (o <b>Installa app</b>).</li>
@@ -785,21 +785,25 @@ $('appBtn').onclick=()=>{
   $('appDlg').showModal();
   playVid(ios?'vidIos':instEv?null:'vidAnd');
 };
+// animazioni (WebP animato, partono da sole): i passi scritti si accendono a tempo con l'animazione
+const ANIM={vidIos:['stepsIos',6.402,[0,2.5,4.6]], vidAnd:['stepsAnd',9.174,[0,1.4,5.2]]};
+let animT=null;
 function playVid(id){
-  if(!id) return; const v=$(id); v.currentTime=0;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls=true; else v.play().catch(()=>v.controls=true);
+  clearInterval(animT); if(!id) return;
+  const img=$(id), [ol,len,at]=ANIM[id];
+  img.onload=()=>{ const t0=performance.now(); clearInterval(animT);
+    animT=setInterval(()=>{ const t=(performance.now()-t0)/1000%len;
+      [...$(ol).children].forEach((li,i)=>li.classList.toggle('on', t>=at[i] && t<(at[i+1]??99))); },100); };
+  img.k=img.k==='a'?'b':'a';   // alterna due indirizzi: l'animazione riparte dal primo fotogramma senza riscaricarla ogni volta
+  img.src=img.dataset.src+'?'+img.k;
 }
-// i passi scritti si accendono insieme al video (secondi in cui inizia ogni passo)
-const syncSteps=(v,ol,at)=>v.ontimeupdate=()=>[...$(ol).children].forEach((li,i)=>li.classList.toggle('on', v.currentTime>=at[i] && v.currentTime<(at[i+1]??99)));
-syncSteps($('vidIos'),'stepsIos',[0,2.5,4.6]);
-syncSteps($('vidAnd'),'stepsAnd',[0,1.4,5.2]);
 $('appGo').onclick=async()=>{
   instEv.prompt(); const {outcome}=await instEv.userChoice; instEv=null;
   $('appGo').hidden=true;
   if(outcome==='accepted') $('appOk').hidden=false; else { $('howAnd').hidden=false; $('appIntro').hidden=true; playVid('vidAnd'); }
 };
 $('appX').onclick=()=>$('appDlg').close();
-$('appDlg').onclose=()=>{ $('vidIos').pause(); $('vidAnd').pause(); };
+$('appDlg').onclose=()=>clearInterval(animT);
 addEventListener('appinstalled',()=>{ instEv=null; });
 
 if(store.get('ruolo')===null) $('meBtn').click(); // primo accesso: chiedi il ruolo
